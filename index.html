@@ -4,24 +4,20 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>مركز القيادة الشخصي</title>
+  <meta name="theme-color" content="#0f172a" />
   <style>
     :root {
-      --bg-main: #0b1120;
-      --bg-card: #151e32;
-      --bg-input: #0f172a;
-      --bg-nav: #0f1626;
-      --border: #26334d;
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
-      --primary: #10b981;
-      --primary-hover: #059669;
-      --blue: #0284c7;
-      --blue-hover: #0369a1;
-      --danger: #ef4444;
-      --danger-bg: rgba(239, 68, 68, 0.14);
-      --danger-border: rgba(239, 68, 68, 0.45);
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #0b1220;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --success: #10b981;
       --warning: #f59e0b;
-      --warning-bg: rgba(245, 158, 11, 0.14);
+      --danger: #ef4444;
       --radius: 14px;
     }
 
@@ -29,951 +25,515 @@
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      -webkit-tap-highlight-color: transparent;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
 
     body {
-      background-color: var(--bg-main);
-      color: var(--text-main);
+      background: var(--bg);
+      color: var(--text);
       min-height: 100vh;
-      padding-bottom: 92px;
-      line-height: 1.5;
+      padding-bottom: 84px;
     }
 
-    /* Toast Notification */
-    #toast {
-      position: fixed;
-      top: 14px;
-      left: 50%;
-      transform: translateX(-50%) translateY(-100px);
-      background: #065f46;
-      color: #ffffff;
-      border: 1px solid #10b981;
-      padding: 10px 18px;
-      border-radius: 999px;
-      font-size: 0.92rem;
-      font-weight: 600;
-      z-index: 9999;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
-      transition: transform 0.25s ease, opacity 0.25s ease;
-      opacity: 0;
-      max-width: 92vw;
-      text-align: center;
-      pointer-events: none;
-    }
-
-    #toast.show {
-      transform: translateX(-50%) translateY(0);
-      opacity: 1;
-    }
-
-    #toast.error {
-      background: #7f1d1d;
-      border-color: #ef4444;
-    }
-
-    /* Header */
-    .header {
-      padding: 16px;
-      border-bottom: 1px solid var(--border);
-      background: rgba(11, 17, 32, 0.95);
-      backdrop-filter: blur(8px);
+    header.app-header {
       position: sticky;
       top: 0;
-      z-index: 100;
+      z-index: 50;
+      background: rgba(15, 23, 42, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
       gap: 10px;
     }
 
-    .header-title h1 {
-      font-size: 1.25rem;
-      font-weight: 700;
-      color: #fff;
-    }
-
-    .header-stats {
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
-
-    .shield-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: rgba(16, 185, 129, 0.12);
-      color: #34d399;
-      border: 1px solid rgba(16, 185, 129, 0.35);
-      padding: 7px 12px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      white-space: nowrap;
-      cursor: pointer;
-    }
-
-    /* Container & Sections */
-    .container {
-      max-width: 680px;
-      margin: 0 auto;
-      padding: 14px;
-    }
-
-    .tab-section {
-      display: none;
-      animation: fadeIn 0.2s ease;
-    }
-
-    .tab-section.active {
-      display: block;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* Cards & Forms */
-    .card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 15px;
-      margin-bottom: 14px;
-    }
-
-    .card-header {
+    .brand {
       display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 12px;
-      flex-wrap: wrap;
+      flex-direction: column;
+      gap: 2px;
     }
 
-    .card-title {
-      font-size: 1.05rem;
+    .brand h1 {
+      font-size: 1.15rem;
       font-weight: 700;
+    }
+
+    .brand span {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .header-actions {
       display: flex;
       align-items: center;
       gap: 8px;
     }
 
-    input[type="text"],
-    input[type="url"],
-    textarea,
-    select {
-      width: 100%;
-      background: var(--bg-input);
-      border: 1px solid var(--border);
-      color: var(--text-main);
-      padding: 12px 13px;
-      border-radius: 10px;
-      font-size: 0.95rem;
-      margin-bottom: 10px;
-      outline: none;
-      transition: border-color 0.2s;
+    #installBtn {
+      display: none;
     }
 
-    input:focus,
-    textarea:focus,
-    select:focus {
+    main#appMain {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 14px;
+    }
+
+    nav#appNav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 60;
+      background: rgba(15, 23, 42, 0.98);
+      border-top: 1px solid var(--border);
+      display: flex;
+      overflow-x: auto;
+      gap: 4px;
+      padding: 6px 8px;
+      scrollbar-width: none;
+    }
+
+    nav#appNav::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav-btn {
+      flex: 0 0 auto;
+      min-width: 72px;
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid transparent;
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      transition: 0.15s ease;
+    }
+
+    .nav-btn .ico {
+      font-size: 1.05rem;
+      line-height: 1;
+    }
+
+    .nav-btn.active {
+      background: var(--surface);
+      color: var(--text);
       border-color: var(--primary);
     }
 
-    textarea {
-      resize: vertical;
-      min-height: 76px;
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 12px;
     }
 
-    /* Buttons */
+    .card h2 {
+      font-size: 1.05rem;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .card h3 {
+      font-size: 0.95rem;
+      margin-bottom: 8px;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .col {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    input[type="text"],
+    input[type="url"],
+    input[type="number"],
+    input[type="date"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.92rem;
+      outline: none;
+    }
+
+    textarea {
+      min-height: 82px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
-      border: none;
+      padding: 9px 13px;
       border-radius: 10px;
-      padding: 11px 14px;
-      font-size: 0.95rem;
+      border: 1px solid transparent;
+      font-size: 0.88rem;
       font-weight: 600;
       cursor: pointer;
-      transition: opacity 0.2s, transform 0.1s;
-      white-space: normal;
-      text-align: center;
-      line-height: 1.3;
+      color: #fff;
+      background: var(--primary);
+      text-decoration: none;
+      transition: opacity 0.15s ease;
     }
 
     .btn:active {
-      transform: scale(0.98);
+      opacity: 0.85;
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 0.8rem;
+      border-radius: 8px;
     }
 
     .btn-block {
       width: 100%;
     }
 
-    .btn-primary {
-      background: var(--primary);
-      color: #042f2e;
+    .btn-success { background: var(--success); }
+    .btn-warning { background: var(--warning); color: #0f172a; }
+    .btn-danger { background: var(--danger); }
+    .btn-outline {
+      background: transparent;
+      border-color: var(--border);
+      color: var(--text);
     }
 
-    .btn-blue {
-      background: var(--blue);
-      color: #ffffff;
-    }
-
-    .btn-dark {
-      background: #1e293b;
-      color: var(--text-main);
+    .item-box {
+      background: var(--surface-2);
       border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-top: 8px;
     }
 
-    .btn-danger {
-      background: var(--danger-bg);
-      color: #fca5a5;
-      border: 1px solid var(--danger-border);
-      padding: 7px 12px;
-      font-size: 0.85rem;
-    }
-
-    .btn-edit {
-      background: rgba(59, 130, 246, 0.15);
-      color: #93c5fd;
-      border: 1px solid rgba(59, 130, 246, 0.4);
-      padding: 7px 12px;
-      font-size: 0.85rem;
-    }
-
-    .btn-sm {
-      padding: 7px 12px;
-      font-size: 0.85rem;
-    }
-
-    .btn-row {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .btn-row .btn {
-      flex: 1 1 120px;
-    }
-
-    .toggle-form-btn {
-      width: 100%;
-      margin-bottom: 12px;
-      background: var(--primary);
-      color: #042f2e;
-    }
-
-    .collapsible-form {
-      display: none;
-    }
-
-    .collapsible-form.open {
-      display: block;
-    }
-
-    /* Item Lists */
-    .item-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 14px;
-      margin-bottom: 10px;
-    }
-
-    .item-top {
+    .item-head {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .item-info {
-      flex: 1 1 180px;
-      min-width: 0;
+      gap: 8px;
+      margin-bottom: 6px;
     }
 
     .item-title {
-      font-size: 1.02rem;
       font-weight: 700;
-      color: #ffffff;
-      word-break: break-word;
+      font-size: 0.96rem;
     }
 
-    .item-desc {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      margin-top: 5px;
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: #1e3a8a;
+      color: #dbeafe;
+    }
+
+    .badge-ok { background: #064e3b; color: #d1fae5; }
+    .badge-warn { background: #78350f; color: #fef3c7; }
+    .badge-danger { background: #7f1d1d; color: #fee2e2; }
+
+    .pre-box {
+      background: #020617;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 0.83rem;
       white-space: pre-wrap;
       word-break: break-word;
+      margin: 6px 0;
+      color: #e2e8f0;
     }
 
-    .item-actions {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-      align-items: center;
-    }
-
-    /* Status select in projects */
-    .status-row {
-      margin-top: 10px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .status-select {
-      width: auto !important;
-      margin-bottom: 0 !important;
-      padding: 6px 10px !important;
-      font-size: 0.85rem !important;
-      border-radius: 8px !important;
-      font-weight: 600;
-    }
-
-    .status-todo { border-color: #64748b !important; color: #cbd5e1 !important; }
-    .status-progress { border-color: #f59e0b !important; color: #fcd34d !important; }
-    .status-done { border-color: #10b981 !important; color: #6ee7b7 !important; }
-
-    /* Apps Grid */
-    .apps-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-    }
-
-    .app-tile {
-      background: var(--bg-card);
+    .stat-box {
+      background: var(--surface-2);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 14px 10px 10px;
+      border-radius: 10px;
+      padding: 10px;
       text-align: center;
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
     }
 
-    .app-tile-link {
-      text-decoration: none;
-      color: inherit;
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
+    .stat-val {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #60a5fa;
     }
 
-    .app-icon {
-      font-size: 2rem;
-      line-height: 1.2;
+    .stat-lbl {
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-top: 2px;
     }
 
-    .app-name {
-      font-size: 0.95rem;
-      font-weight: 700;
-      color: #fff;
-      word-break: break-word;
-    }
-
-    .app-open-text {
-      font-size: 0.8rem;
-      color: #38bdf8;
-    }
-
-    .app-tile-actions {
-      display: flex;
-      gap: 6px;
-      width: 100%;
-      margin-top: 6px;
-      justify-content: center;
-      flex-wrap: wrap;
-    }
-
-    /* Security Checklist */
-    .checklist-item {
+    .check-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding: 12px 0;
-      border-bottom: 1px solid rgba(38, 51, 77, 0.7);
-      cursor: pointer;
-    }
-
-    .checklist-item:last-of-type {
-      border-bottom: none;
-    }
-
-    .checklist-text {
-      font-size: 0.92rem;
-      color: var(--text-main);
-      flex: 1;
-    }
-
-    .checklist-item input[type="checkbox"] {
-      width: 22px;
-      height: 22px;
-      accent-color: var(--primary);
-      flex-shrink: 0;
-      cursor: pointer;
-    }
-
-    .ussd-item {
-      background: var(--bg-input);
+      gap: 10px;
+      background: var(--surface-2);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 12px;
-      margin-bottom: 10px;
+      padding: 10px 12px;
+      margin-top: 8px;
+    }
+
+    .check-row label {
       display: flex;
-      justify-content: space-between;
       align-items: center;
       gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .ussd-info {
-      flex: 1 1 180px;
-    }
-
-    .ussd-code {
-      direction: ltr;
-      display: inline-block;
-      color: #38bdf8;
-      font-weight: 700;
-      font-family: monospace;
-      font-size: 1rem;
-      background: rgba(56, 189, 248, 0.1);
-      padding: 2px 8px;
-      border-radius: 6px;
-      margin-top: 4px;
-    }
-
-    .ussd-desc {
-      font-size: 0.84rem;
-      color: var(--text-muted);
-      margin-top: 4px;
-    }
-
-    .scan-result {
-      margin-top: 10px;
-      padding: 10px 12px;
-      border-radius: 10px;
+      cursor: pointer;
+      flex: 1;
       font-size: 0.9rem;
+    }
+
+    .check-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--success);
+    }
+
+    .chat-box {
+      max-height: 280px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+
+    .msg {
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      max-width: 92%;
+    }
+
+    .msg-user {
+      align-self: flex-start;
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .msg-ai {
+      align-self: flex-end;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .toast {
+      position: fixed;
+      top: 72px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 200;
+      background: #0f172a;
+      color: #fff;
+      border: 1px solid var(--primary);
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
       display: none;
     }
 
-    /* Empty State */
-    .empty-state {
-      text-align: center;
-      color: var(--text-muted);
-      padding: 24px 12px;
-      font-size: 0.92rem;
-      background: var(--bg-card);
-      border: 1px dashed var(--border);
-      border-radius: var(--radius);
-    }
-
-    /* Bottom Navigation */
-    .bottom-nav {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: var(--bg-nav);
-      border-top: 1px solid var(--border);
+    .photo-grid {
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      padding: 8px 4px calc(8px + env(safe-area-inset-bottom));
-      z-index: 200;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
     }
 
-    .nav-btn {
-      background: transparent;
-      border: none;
-      color: var(--text-muted);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      font-size: 0.75rem;
-      font-weight: 600;
-      padding: 6px 2px;
+    .photo-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
       border-radius: 10px;
-      cursor: pointer;
-      transition: color 0.2s, background 0.2s;
+      overflow: hidden;
     }
 
-    .nav-btn .nav-icon {
-      font-size: 1.25rem;
-      line-height: 1;
+    .photo-card img {
+      width: 100%;
+      height: 120px;
+      object-fit: cover;
+      display: block;
+      background: #020617;
     }
 
-    .nav-btn.active {
-      color: #38bdf8;
-      background: rgba(56, 189, 248, 0.12);
+    .photo-card .p-body {
+      padding: 8px;
+    }
+
+    @media(min-width:901px) {
+      body {
+        padding-bottom: 24px;
+        padding-right: 210px;
+      }
+
+      header.app-header {
+        padding: 14px 24px;
+      }
+
+      nav#appNav {
+        top: 0;
+        bottom: 0;
+        right: 0;
+        left: auto;
+        width: 200px;
+        flex-direction: column;
+        border-top: none;
+        border-left: 1px solid var(--border);
+        padding: 16px 10px;
+        gap: 6px;
+      }
+
+      .nav-btn {
+        width: 100%;
+        flex-direction: row;
+        justify-content: flex-start;
+        padding: 10px 12px;
+        font-size: 0.88rem;
+      }
+
+      main#appMain {
+        max-width: 1120px;
+        padding: 20px 24px;
+      }
     }
   </style>
 </head>
 <body>
-
-  <!-- Toast Notification -->
-  <div id="toast"></div>
-
-  <!-- Header -->
-  <header class="header">
-    <div class="header-title">
+  <header class="app-header">
+    <div class="brand">
       <h1>مركز القيادة الشخصي</h1>
-      <div class="header-stats" id="headerStats">0 مشاريع • 0 مهارة • 0 تطبيق</div>
+      <span id="headerDate"></span>
     </div>
-    <button class="shield-badge" onclick="switchTab('security')">🛡️ درع الحماية</button>
+    <div class="header-actions">
+      <button id="installBtn" class="btn btn-success btn-sm" type="button">تثبيت التطبيق</button>
+    </div>
   </header>
 
-  <main class="container">
-
-    <!-- 1. المشاريع -->
-    <section id="tab-projects" class="tab-section active">
-      <div class="card">
-        <div class="card-title" style="margin-bottom: 12px;">📁 إضافة أو تعديل مشروع</div>
-        <input type="text" id="projectTitle" placeholder="عنوان المشروع (مثلاً: متابعة أسهم آسياسيل)" />
-        <textarea id="projectNote" placeholder="ملاحظة أو خطوة قادمة..."></textarea>
-        <select id="projectStatus">
-          <option value="لم يبدأ">الحالة: لم يبدأ</option>
-          <option value="قيد التنفيذ">الحالة: قيد التنفيذ</option>
-          <option value="مكتمل">الحالة: مكتمل</option>
-        </select>
-        <div class="btn-row">
-          <button class="btn btn-primary" id="saveProjectBtn" onclick="saveProject()">+ إضافة المشروع</button>
-          <button class="btn btn-dark" id="cancelProjectEditBtn" style="display:none;" onclick="resetProjectForm()">إلغاء التعديل</button>
-        </div>
-      </div>
-      <div id="projectsList"></div>
-    </section>
-
-    <!-- 2. مهاراتي -->
-    <section id="tab-skills" class="tab-section">
-      <button class="btn toggle-form-btn" id="toggleSkillFormBtn" onclick="toggleSkillForm()">+ إضافة مهارة جديدة</button>
-      <div class="card collapsible-form" id="skillFormCard">
-        <div class="card-title" id="skillFormTitle" style="margin-bottom: 12px;">✨ إضافة مهارة أو أمر مخصص</div>
-        <input type="text" id="skillName" placeholder="اسم المهارة (مثلاً: مستشار سوق العراق المالي)" />
-        <textarea id="skillDesc" placeholder="وصف مختصر لوظيفة المهارة..."></textarea>
-        <div class="btn-row">
-          <button class="btn btn-primary" id="saveSkillBtn" onclick="saveSkill()">+ حفظ المهارة</button>
-          <button class="btn btn-dark" onclick="closeSkillForm()">إلغاء</button>
-        </div>
-      </div>
-      <div id="skillsList"></div>
-    </section>
-
-    <!-- 3. تطبيقاتي -->
-    <section id="tab-apps" class="tab-section">
-      <button class="btn toggle-form-btn" id="toggleAppFormBtn" onclick="toggleAppForm()">+ إضافة تطبيق أو موقع جديد</button>
-      <div class="card collapsible-form" id="appFormCard">
-        <div class="card-title" id="appFormTitle" style="margin-bottom: 12px;">⊞ إضافة تطبيق أو موقع للوصول السريع</div>
-        <input type="text" id="appIcon" placeholder="📷 اختر أيقونة أو ضع إيموجي" />
-        <input type="text" id="appName" placeholder="اسم التطبيق" />
-        <input type="url" id="appUrl" placeholder="رابط التطبيق https://..." />
-        <div class="btn-row">
-          <button class="btn btn-primary" id="saveAppBtn" onclick="saveApp()">+ حفظ التطبيق</button>
-          <button class="btn btn-dark" onclick="closeAppForm()">إلغاء</button>
-        </div>
-      </div>
-      <div id="appsGrid" class="apps-grid"></div>
-    </section>
-
-    <!-- 4. الأمن -->
-    <section id="tab-security" class="tab-section">
-      <div class="card">
-        <div class="card-title" style="margin-bottom: 12px;">🔍 فاحص الروابط المشبوهة والتصيد</div>
-        <input type="url" id="scanUrlInput" placeholder="الصق الرابط المشبوه هنا لفحصه قبل فتحه..." />
-        <div class="btn-row">
-          <button class="btn btn-primary" onclick="smartScanUrl()">فحص فوري ذكي</button>
-          <button class="btn btn-blue" onclick="openVirusTotal()">فحص عبر VirusTotal ↗</button>
-        </div>
-        <div id="scanResult" class="scan-result"></div>
-      </div>
-
-      <div class="card">
-        <div class="card-header">
-          <div class="card-title">🛡️ قائمة التحقق الأمني للهاتف والحسابات</div>
-          <button class="btn btn-danger btn-sm" onclick="resetSecurityChecklist()">إعادة تعيين قائمة التحقق</button>
-        </div>
-        <div id="securityChecklist"></div>
-      </div>
-
-      <div class="card">
-        <div class="card-title" style="margin-bottom: 12px;">📞 أكواد فحص تحويل المكالمات والرسائل (سامسونج)</div>
-        <div class="ussd-item">
-          <div class="ussd-info">
-            <div style="font-weight: 700;">فحص حالة التحويل</div>
-            <div class="ussd-code">*#21#</div>
-            <div class="ussd-desc">اطلبه في لوحة الاتصال وتأكد أن الكل "غير محوّل".</div>
-          </div>
-          <button class="btn btn-dark btn-sm" onclick="copyText('*#21#')">نسخ</button>
-        </div>
-        <div class="ussd-item">
-          <div class="ussd-info">
-            <div style="font-weight: 700;">فحص تحويل المكالمات عند عدم الرد</div>
-            <div class="ussd-code">*#62#</div>
-            <div class="ussd-desc">يتحقق من الرقم الذي تتحول إليه مكالماتك عند تعذّر الوصول.</div>
-          </div>
-          <button class="btn btn-dark btn-sm" onclick="copyText('*#62#')">نسخ</button>
-        </div>
-        <div class="ussd-item" style="margin-bottom: 0;">
-          <div class="ussd-info">
-            <div style="font-weight: 700;">إلغاء جميع أنواع التحويل فوراً</div>
-            <div class="ussd-code">##002#</div>
-            <div class="ussd-desc">يوقف أي تجسس عبر تحويل المكالمات أو الرسائل فوراً.</div>
-          </div>
-          <button class="btn btn-dark btn-sm" onclick="copyText('##002#')">نسخ</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. البيانات -->
-    <section id="tab-data" class="tab-section">
-      <div class="card">
-        <div class="card-title" style="margin-bottom: 14px;">⚙️ النسخ الاحتياطي والاستعادة</div>
-        <button class="btn btn-blue btn-block" style="margin-bottom: 12px;" onclick="exportBackup()">
-          ⬇️ تصدير نسخة احتياطية (JSON)
-        </button>
-        <input type="file" id="importFileInput" accept=".json,application/json" style="display:none;" onchange="importBackup(event)" />
-        <button class="btn btn-dark btn-block" onclick="document.getElementById('importFileInput').click()">
-          ⬆️ استيراد نسخة احتياطية
-        </button>
-        <p style="font-size: 0.84rem; color: var(--text-muted); margin-top: 12px; text-align: center;">
-          تشمل النسخة الاحتياطية جميع الأقسام: المشاريع، المهارات، التطبيقات، وحالة قائمة التحقق الأمني.
-        </p>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- Bottom Navigation -->
-  <nav class="bottom-nav">
-    <button class="nav-btn active" data-tab="projects" onclick="switchTab('projects')">
-      <span class="nav-icon">📁</span>
-      <span>المشاريع</span>
-    </button>
-    <button class="nav-btn" data-tab="skills" onclick="switchTab('skills')">
-      <span class="nav-icon">✨</span>
-      <span>مهاراتي</span>
-    </button>
-    <button class="nav-btn" data-tab="apps" onclick="switchTab('apps')">
-      <span class="nav-icon">⊞</span>
-      <span>تطبيقاتي</span>
-    </button>
-    <button class="nav-btn" data-tab="security" onclick="switchTab('security')">
-      <span class="nav-icon">🛡️</span>
-      <span>الأمن</span>
-    </button>
-    <button class="nav-btn" data-tab="data" onclick="switchTab('data')">
-      <span class="nav-icon">⚙️</span>
-      <span>البيانات</span>
-    </button>
-  </nav>
+  <nav id="appNav" aria-label="التنقل الرئيسي"></nav>
+  <main id="appMain"></main>
+  <div id="toastBox" class="toast" role="status"></div>
 
   <script>
-    // ==============================
-    // Security Checklist Definitions
-    // ==============================
-    const SECURITY_ITEMS = [
-      { id: 'sec_samsung', text: 'فحص حماية التطبيقات في سامسونج (Device Care > App Protection)' },
-      { id: 'sec_play', text: 'فحص متجر جوجل (Google Play Protect)' },
-      { id: 'sec_google_devices', text: 'مراجعة الأجهزة المتصلة بحساب Google وإزالة أي جهاز غريب' },
-      { id: 'sec_permissions', text: 'مراجعة أذونات الكاميرا والميكروفون وتطبيقات مسؤول الجهاز' },
-      { id: 'sec_2fa', text: 'التأكد من تفعيل التحقق بخطوتين ومفتاح المرور (Passkey)' }
-    ];
+    const GOOGLE_CLIENT_ID = '';
 
-    // ==============================
-    // Storage Keys & State
-    // ==============================
-    const KEYS = {
-      projects: 'projects',
-      skills: 'skills',
-      apps: 'apps',
-      security: 'securityChecklist'
+    const STORAGE_KEYS = {
+      projects: 'cmd_projects_v1',
+      skills: 'cmd_skills_v1',
+      apps: 'cmd_apps_v1',
+      securityChecks: 'cmd_security_checks_v1',
+      photos: 'cmd_photos_v1',
+      docs: 'cmd_docs_v1',
+      heavyApps: 'cmd_heavy_apps_v1',
+      cleanLog: 'cmd_clean_log_v1',
+      monitoredApps: 'cmd_monitored_apps_v1',
+      appScanSchedule: 'cmd_app_scan_schedule_v1',
+      appScanLastDate: 'cmd_app_scan_last_date_v1',
+      pluginsState: 'cmd_plugins_state_v1',
+      aiChat: 'cmd_ai_chat_v1',
+      aiCustomRules: 'cmd_ai_custom_rules_v1'
     };
 
-    const LEGACY_KEYS = [
-      'commandCenter',
-      'personalCommandCenter',
-      'personal-center',
-      'data',
-      'appData',
-      'backup',
-      'state'
+    const PLUGINS = [
+      { id: 'projects', name: 'مشاريع', icon: '📁', locked: true, enabled: true },
+      { id: 'skills', name: 'مهارات', icon: '🧠', locked: true, enabled: true },
+      { id: 'apps', name: 'تطبيقات', icon: '📱', locked: true, enabled: true },
+      { id: 'security', name: 'أمن', icon: '🛡️', locked: false, enabled: true },
+      { id: 'phone', name: 'صحة هاتف', icon: '🔋', locked: false, enabled: true },
+      { id: 'photos', name: 'صور', icon: '🖼️', locked: false, enabled: true },
+      { id: 'library', name: 'مكتبتي', icon: '📚', locked: false, enabled: true },
+      { id: 'ai', name: 'عقل ذكي', icon: '🤖', locked: false, enabled: true },
+      { id: 'data', name: 'بيانات', icon: '💾', locked: true, enabled: true }
+    ];
+
+    const DEFAULT_SECURITY_CHECKS = [
+      { id: 'sec_2fa', title: 'تفعيل التحقق بخطوتين (2FA) للحسابات المهمة', done: false },
+      { id: 'sec_app_protect', title: 'مراجعة برنامج الحماية المتقدمة من Google', done: false },
+      { id: 'sec_passkey', title: 'تحديث مفاتيح المرور (Passkeys)', done: false },
+      { id: 'sec_permissions', title: 'مراجعة أذونات التطبيقات على الهاتف', done: false },
+      { id: 'sec_backup', title: 'أخذ نسخة احتياطية حديثة للبيانات', done: false }
     ];
 
     let state = {
+      activeTab: 'projects',
       projects: [],
       skills: [],
       apps: [],
-      securityChecklist: {}
+      securityChecks: [],
+      photos: [],
+      docs: [],
+      heavyApps: [],
+      cleanLog: [],
+      monitoredApps: [],
+      appScanSchedule: 7,
+      appScanLastDate: '',
+      pluginsState: {},
+      aiChat: [],
+      aiCustomRules: ''
     };
 
-    let editingProjectIndex = null;
-    let editingSkillIndex = null;
-    let editingAppIndex = null;
-
-    // ==============================
-    // Toast Notification
-    // ==============================
+    let deferredInstallPrompt = null;
+    let gAccessToken = '';
+    let gTokenClient = null;
     let toastTimer = null;
-    function showToast(message, isError = false) {
-      const toast = document.getElementById('toast');
-      toast.textContent = message;
-      toast.className = isError ? 'show error' : 'show';
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        toast.className = '';
-      }, 2800);
-    }
 
-    // ==============================
-    // Helpers for Reading First Valid Field
-    // ==============================
-    function pickFirst(obj, fieldNames) {
-      if (!obj || typeof obj !== 'object') return '';
-      for (const field of fieldNames) {
-        const val = obj[field];
-        if (val !== undefined && val !== null) {
-          const str = String(val).trim();
-          if (str && str.toLowerCase() !== 'undefined' && str.toLowerCase() !== 'null') {
-            return str;
-          }
-        }
-      }
-      return '';
-    }
-
-    function safeReadJSON(key, fallback) {
-      try {
-        const raw = localStorage.getItem(key);
-        if (!raw) return fallback;
-        const parsed = JSON.parse(raw);
-        return parsed !== null && parsed !== undefined ? parsed : fallback;
-      } catch (e) {
-        return fallback;
-      }
-    }
-
-    // ==============================
-    // Enhanced Normalizers
-    // ==============================
-    function normalizeSkill(s) {
-      if (typeof s === 'string') {
-        const text = s.trim();
-        const firstLine = text.split(/\r?\n/)[0].trim();
-        return {
-          name: firstLine ? (firstLine.length > 40 ? firstLine.slice(0, 40) + '...' : firstLine) : 'مهارة بدون اسم',
-          desc: text
-        };
-      }
-      if (!s || typeof s !== 'object') {
-        return { name: 'مهارة بدون اسم', desc: '' };
-      }
-
-      const rawDesc = pickFirst(s, ['desc', 'description', 'prompt', 'content', 'text', 'value', 'promptText']);
-      let candidateName = pickFirst(s, ['name', 'title', 'skillName', 'label']);
-
-      if (!candidateName) {
-        if (rawDesc) {
-          const firstLine = rawDesc.split(/\r?\n/)[0].trim();
-          candidateName = firstLine.length > 40 ? firstLine.slice(0, 40) + '...' : firstLine;
-        } else {
-          candidateName = 'مهارة بدون اسم';
-        }
-      }
-
-      return {
-        name: candidateName,
-        desc: rawDesc
-      };
-    }
-
-    function normalizeProject(p) {
-      if (typeof p === 'string') {
-        return { title: p.trim() || 'مشروع بدون عنوان', note: '', status: 'لم يبدأ' };
-      }
-      if (!p || typeof p !== 'object') {
-        return { title: 'مشروع بدون عنوان', note: '', status: 'لم يبدأ' };
-      }
-      const validStatuses = ['لم يبدأ', 'قيد التنفيذ', 'مكتمل'];
-      const title = pickFirst(p, ['title', 'name', 'projectName']) || 'مشروع بدون عنوان';
-      const note = pickFirst(p, ['note', 'desc', 'description', 'content', 'text', 'details']);
-      return {
-        title,
-        note,
-        status: validStatuses.includes(p.status) ? p.status : 'لم يبدأ'
-      };
-    }
-
-    function normalizeUrl(url) {
-      let clean = String(url || '').trim();
-      if (!clean) return '';
-      if (!/^https?:\/\//i.test(clean)) {
-        clean = 'https://' + clean;
-      }
-      return clean;
-    }
-
-    function normalizeApp(a) {
-      if (!a || typeof a !== 'object') {
-        return { icon: '⊞', name: 'تطبيق', url: 'https://' };
-      }
-      const icon = pickFirst(a, ['icon', 'emoji', 'image', 'logo']) || '⊞';
-      const name = pickFirst(a, ['name', 'title', 'appName', 'label']) || 'تطبيق';
-      const rawUrl = pickFirst(a, ['url', 'link', 'href', 'address']);
-      return {
-        icon,
-        name,
-        url: normalizeUrl(rawUrl)
-      };
-    }
-
-    // ==============================
-    // Legacy Data Auto-Migration (Objects & Arrays)
-    // ==============================
-    function hasAnyData(arr) {
-      return Array.isArray(arr) && arr.length > 0;
-    }
-
-    function detectArrayType(keyName, arr) {
-      const lowerKey = String(keyName || '').toLowerCase();
-
-      // 1) التعرف من اسم المفتاح
-      if (lowerKey.includes('skill') || lowerKey.includes('مهارة')) return 'skills';
-      if (lowerKey.includes('project') || lowerKey.includes('مشروع')) return 'projects';
-      if (lowerKey.includes('app') || lowerKey.includes('تطبيق') || lowerKey.includes('link')) return 'apps';
-
-      // 2) تخمين النوع من شكل أول عنصر في المصفوفة
-      const first = arr[0];
-      if (first && typeof first === 'object') {
-        if ('prompt' in first || 'desc' in first) return 'skills';
-        if ('url' in first || 'link' in first) return 'apps';
-        if ('title' in first && 'status' in first) return 'projects';
-      }
-
-      return null;
-    }
-
-    function tryMigrateLegacyData() {
-      const currentProjects = safeReadJSON(KEYS.projects, null);
-      const currentSkills = safeReadJSON(KEYS.skills, null);
-      const currentApps = safeReadJSON(KEYS.apps, null);
-      const currentSecurity = safeReadJSON(KEYS.security, null);
-
-      const needProjects = !hasAnyData(currentProjects);
-      const needSkills = !hasAnyData(currentSkills);
-      const needApps = !hasAnyData(currentApps);
-      const needSecurity = !currentSecurity || typeof currentSecurity !== 'object' || Object.keys(currentSecurity).length === 0;
-
-      if (!needProjects && !needSkills && !needApps && !needSecurity) {
-        return false; // لا حاجة للترحيل، البيانات موجودة بالفعل
-      }
-
-      let migratedAny = false;
-
-      // جمع جميع المفاتيح للبحث: القائمة المعروفة أولاً ثم باقي مفاتيح LocalStorage
-      const allKeys = [...LEGACY_KEYS];
-      for (let i = 0; i < localStorage.length; i++) {
-        const k = localStorage.key(i);
-        if (k && !Object.values(KEYS).includes(k) && !allKeys.includes(k)) {
-          allKeys.push(k);
-        }
-      }
-
-      for (const key of allKeys) {
-        const parsed = safeReadJSON(key, null);
-        if (!parsed || typeof parsed !== 'object') continue;
-
-        if (Array.isArray(parsed)) {
-          // معالجة المفتاح القديم إذا كانت قيمته مصفوفة Array وغير فارغة
-          if (parsed.length === 0) continue;
-
-          const detectedType = detectArrayType(key, parsed);
-          if (detectedType === 'skills' && needSkills && state.skills.length === 0) {
-            state.skills = parsed.map(normalizeSkill);
-            migratedAny = true;
-          } else if (detectedType === 'projects' && needProjects && state.projects.length === 0) {
-            state.projects = parsed.map(normalizeProject);
-            migratedAny = true;
-          } else if (detectedType === 'apps' && needApps && state.apps.length === 0) {
-            state.apps = parsed.map(normalizeApp);
-            migratedAny = true;
-          }
-        } else {
-          // معالجة المفتاح القديم إذا كان كائناً يحتوي على الأقسام { projects, skills, apps, securityChecklist }
-          if (needProjects && hasAnyData(parsed.projects) && state.projects.length === 0) {
-            state.projects = parsed.projects.map(normalizeProject);
-            migratedAny = true;
-          }
-          if (needSkills && hasAnyData(parsed.skills) && state.skills.length === 0) {
-            state.skills = parsed.skills.map(normalizeSkill);
-            migratedAny = true;
-          }
-          if (needApps && hasAnyData(parsed.apps) && state.apps.length === 0) {
-            state.apps = parsed.apps.map(normalizeApp);
-            migratedAny = true;
-          }
-          const secObj = parsed.securityChecklist || parsed.security || parsed.checklist;
-          if (needSecurity && secObj && typeof secObj === 'object' && !Array.isArray(secObj) && Object.keys(state.securityChecklist).length === 0) {
-            state.securityChecklist = secObj;
-            migratedAny = true;
-          }
-        }
-      }
-
-      return migratedAny;
-    }
-
-    function loadAllData() {
-      const rawProjects = safeReadJSON(KEYS.projects, []);
-      const rawSkills = safeReadJSON(KEYS.skills, []);
-      const rawApps = safeReadJSON(KEYS.apps, []);
-      const rawSecurity = safeReadJSON(KEYS.security, {});
-
-      state.projects = Array.isArray(rawProjects) ? rawProjects.map(normalizeProject) : [];
-      state.skills = Array.isArray(rawSkills) ? rawSkills.map(normalizeSkill) : [];
-      state.apps = Array.isArray(rawApps) ? rawApps.map(normalizeApp) : [];
-      state.securityChecklist = (rawSecurity && typeof rawSecurity === 'object' && !Array.isArray(rawSecurity)) ? rawSecurity : {};
-
-      // تشغيل الترحيل التلقائي إن كانت المفاتيح الجديدة فارغة (مع إبقاء المفاتيح القديمة كما هي)
-      const migrated = tryMigrateLegacyData();
-
-      saveAllToStorage();
-
-      if (migrated) {
-        showToast('تم استرداد وترحيل بياناتك القديمة بنجاح ✅');
-      }
-    }
-
-    function saveAllToStorage() {
-      localStorage.setItem(KEYS.projects, JSON.stringify(state.projects));
-      localStorage.setItem(KEYS.skills, JSON.stringify(state.skills));
-      localStorage.setItem(KEYS.apps, JSON.stringify(state.apps));
-      localStorage.setItem(KEYS.security, JSON.stringify(state.securityChecklist));
-    }
-
-    function updateHeaderStats() {
-      document.getElementById('headerStats').textContent =
-        `${state.projects.length} مشاريع • ${state.skills.length} مهارة • ${state.apps.length} تطبيق`;
-    }
-
-    function escapeHtml(str) {
-      return String(str || '')
+    function esc(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
@@ -981,490 +541,1250 @@
         .replace(/'/g, '&#39;');
     }
 
-    // ==============================
-    // Navigation
-    // ==============================
-    function switchTab(tabName) {
-      document.querySelectorAll('.tab-section').forEach(sec => sec.classList.remove('active'));
-      document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+    function showToast(message, isError = false) {
+      const box = document.getElementById('toastBox');
+      if (!box) return;
+      box.textContent = message;
+      box.style.borderColor = isError ? 'var(--danger)' : 'var(--primary)';
+      box.style.display = 'block';
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        box.style.display = 'none';
+      }, 3200);
+    }
 
-      const targetSec = document.getElementById('tab-' + tabName);
-      if (targetSec) targetSec.classList.add('active');
+    function copyText(text, label = 'تم النسخ') {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(String(text || '')).then(() => {
+          showToast(label);
+        }).catch(() => {
+          fallbackCopy(text, label);
+        });
+      } else {
+        fallbackCopy(text, label);
+      }
+    }
 
-      const targetBtn = document.querySelector(`.nav-btn[data-tab="${tabName}"]`);
-      if (targetBtn) targetBtn.classList.add('active');
+    function fallbackCopy(text, label) {
+      const ta = document.createElement('textarea');
+      ta.value = String(text || '');
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(label);
+      } catch (e) {
+        showToast('تعذّر النسخ التلقائي', true);
+      }
+      document.body.removeChild(ta);
+    }
 
+    function normalizeProject(item) {
+      const raw = item && typeof item === 'object' ? item : {};
+      const body = raw.content !== undefined && raw.content !== '' ? String(raw.content) : String(raw.prompt || '');
+      const prompt = raw.prompt !== undefined && raw.prompt !== '' ? String(raw.prompt) : String(raw.content || '');
+      return {
+        id: String(raw.id || ('prj_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6))),
+        title: String(raw.title || raw.name || 'مشروع بدون عنوان'),
+        category: String(raw.category || 'عام'),
+        status: String(raw.status || 'نشط'),
+        prompt: prompt,
+        content: body,
+        notes: String(raw.notes || ''),
+        updatedAt: String(raw.updatedAt || new Date().toISOString())
+      };
+    }
+
+    function normalizeSkill(item) {
+      const raw = item && typeof item === 'object' ? item : {};
+      const body = raw.content !== undefined && raw.content !== '' ? String(raw.content) : String(raw.prompt || '');
+      const prompt = raw.prompt !== undefined && raw.prompt !== '' ? String(raw.prompt) : String(raw.content || '');
+      return {
+        id: String(raw.id || ('skl_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6))),
+        title: String(raw.title || raw.name || 'مهارة جديدة'),
+        tag: String(raw.tag || raw.category || 'عام'),
+        prompt: prompt,
+        content: body,
+        notes: String(raw.notes || ''),
+        updatedAt: String(raw.updatedAt || new Date().toISOString())
+      };
+    }
+
+    function normalizeApp(item) {
+      const raw = item && typeof item === 'object' ? item : {};
+      const body = raw.content !== undefined && raw.content !== '' ? String(raw.content) : String(raw.prompt || '');
+      const prompt = raw.prompt !== undefined && raw.prompt !== '' ? String(raw.prompt) : String(raw.content || '');
+      return {
+        id: String(raw.id || ('app_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6))),
+        title: String(raw.title || raw.name || 'تطبيق'),
+        packageName: String(raw.packageName || raw.pkg || ''),
+        url: String(raw.url || raw.link || ''),
+        category: String(raw.category || 'أدوات'),
+        prompt: prompt,
+        content: body,
+        notes: String(raw.notes || ''),
+        updatedAt: String(raw.updatedAt || new Date().toISOString())
+      };
+    }
+
+    function applyPluginsState() {
+      PLUGINS.forEach(p => {
+        if (p.locked) {
+          p.enabled = true;
+          state.pluginsState[p.id] = true;
+        } else if (typeof state.pluginsState[p.id] === 'boolean') {
+          p.enabled = state.pluginsState[p.id];
+        } else {
+          state.pluginsState[p.id] = p.enabled;
+        }
+      });
+    }
+
+    function togglePlugin(pluginId) {
+      const p = PLUGINS.find(item => item.id === pluginId);
+      if (!p) return;
+      if (p.locked) {
+        showToast('هذا القسم أساسي ولا يمكن تعطيله', true);
+        return;
+      }
+      p.enabled = !p.enabled;
+      state.pluginsState[p.id] = p.enabled;
+      saveAllToStorage();
+      renderNav();
+      if (!p.enabled && state.activeTab === p.id) {
+        switchTab('projects');
+      } else {
+        renderDataTab();
+      }
+      showToast(p.enabled ? 'تم تفعيل القسم' : 'تم تعطيل القسم');
+    }
+
+    function safeReadJSON(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        if (raw === null || raw === '') return fallback;
+        return JSON.parse(raw);
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function loadAllData() {
+      const savedProjects = safeReadJSON(STORAGE_KEYS.projects, []);
+      const savedSkills = safeReadJSON(STORAGE_KEYS.skills, []);
+      const savedApps = safeReadJSON(STORAGE_KEYS.apps, []);
+      const savedChecks = safeReadJSON(STORAGE_KEYS.securityChecks, null);
+      const savedPhotos = safeReadJSON(STORAGE_KEYS.photos, []);
+      const savedDocs = safeReadJSON(STORAGE_KEYS.docs, []);
+      const savedHeavy = safeReadJSON(STORAGE_KEYS.heavyApps, []);
+      const savedClean = safeReadJSON(STORAGE_KEYS.cleanLog, []);
+      const savedMonitored = safeReadJSON(STORAGE_KEYS.monitoredApps, []);
+      const savedSchedule = safeReadJSON(STORAGE_KEYS.appScanSchedule, 7);
+      const savedLastDate = localStorage.getItem(STORAGE_KEYS.appScanLastDate) || '';
+      const savedPlugins = safeReadJSON(STORAGE_KEYS.pluginsState, {});
+      const savedAiChat = safeReadJSON(STORAGE_KEYS.aiChat, []);
+      const savedAiRules = localStorage.getItem(STORAGE_KEYS.aiCustomRules) || '';
+
+      state.projects = Array.isArray(savedProjects) ? savedProjects.map(normalizeProject) : [];
+      state.skills = Array.isArray(savedSkills) ? savedSkills.map(normalizeSkill) : [];
+      state.apps = Array.isArray(savedApps) ? savedApps.map(normalizeApp) : [];
+
+      if (Array.isArray(savedChecks) && savedChecks.length > 0) {
+        state.securityChecks = savedChecks.map(c => ({
+          id: String(c.id || ('sec_' + Math.random().toString(36).slice(2, 7))),
+          title: String(c.title || ''),
+          done: Boolean(c.done)
+        }));
+      } else {
+        state.securityChecks = DEFAULT_SECURITY_CHECKS.map(c => ({ ...c }));
+      }
+
+      state.photos = Array.isArray(savedPhotos) ? savedPhotos : [];
+      state.docs = Array.isArray(savedDocs) ? savedDocs : [];
+      state.heavyApps = Array.isArray(savedHeavy) ? savedHeavy : [];
+      state.cleanLog = Array.isArray(savedClean) ? savedClean : [];
+      state.monitoredApps = Array.isArray(savedMonitored) ? savedMonitored : [];
+      state.appScanSchedule = Number(savedSchedule) > 0 ? Number(savedSchedule) : 7;
+      state.appScanLastDate = String(savedLastDate || '');
+      state.pluginsState = savedPlugins && typeof savedPlugins === 'object' ? savedPlugins : {};
+      state.aiChat = Array.isArray(savedAiChat) ? savedAiChat : [];
+      state.aiCustomRules = String(savedAiRules || '');
+
+      applyPluginsState();
+    }
+
+    function saveAiChat() {
+      localStorage.setItem(STORAGE_KEYS.aiChat, JSON.stringify(state.aiChat));
+    }
+
+    function saveAiRules() {
+      localStorage.setItem(STORAGE_KEYS.aiCustomRules, String(state.aiCustomRules || ''));
+    }
+
+    function saveAllToStorage() {
+      applyPluginsState();
+      localStorage.setItem(STORAGE_KEYS.projects, JSON.stringify(state.projects));
+      localStorage.setItem(STORAGE_KEYS.skills, JSON.stringify(state.skills));
+      localStorage.setItem(STORAGE_KEYS.apps, JSON.stringify(state.apps));
+      localStorage.setItem(STORAGE_KEYS.securityChecks, JSON.stringify(state.securityChecks));
+      localStorage.setItem(STORAGE_KEYS.photos, JSON.stringify(state.photos));
+      localStorage.setItem(STORAGE_KEYS.docs, JSON.stringify(state.docs));
+      localStorage.setItem(STORAGE_KEYS.heavyApps, JSON.stringify(state.heavyApps));
+      localStorage.setItem(STORAGE_KEYS.cleanLog, JSON.stringify(state.cleanLog));
+      localStorage.setItem(STORAGE_KEYS.monitoredApps, JSON.stringify(state.monitoredApps));
+      localStorage.setItem(STORAGE_KEYS.appScanSchedule, JSON.stringify(state.appScanSchedule));
+      localStorage.setItem(STORAGE_KEYS.appScanLastDate, String(state.appScanLastDate || ''));
+      localStorage.setItem(STORAGE_KEYS.pluginsState, JSON.stringify(state.pluginsState));
+      saveAiChat();
+      saveAiRules();
+    }
+
+    function renderNav() {
+      const nav = document.getElementById('appNav');
+      if (!nav) return;
+      const visiblePlugins = PLUGINS.filter(p => p.enabled || p.locked);
+      nav.innerHTML = visiblePlugins.map(p => `
+        <button type="button" class="nav-btn ${state.activeTab === p.id ? 'active' : ''}" onclick="switchTab('${esc(p.id)}')">
+          <span class="ico">${esc(p.icon)}</span>
+          <span>${esc(p.name)}</span>
+        </button>
+      `).join('');
+    }
+
+    function switchTab(tabId) {
+      const plugin = PLUGINS.find(p => p.id === tabId);
+      if (!plugin || (!plugin.enabled && !plugin.locked)) {
+        state.activeTab = 'projects';
+      } else {
+        state.activeTab = tabId;
+      }
+      renderNav();
+      switch (state.activeTab) {
+        case 'projects': renderProjectsTab(); break;
+        case 'skills': renderSkillsTab(); break;
+        case 'apps': renderAppsTab(); break;
+        case 'security': renderSecurityTab(); break;
+        case 'phone': renderPhoneTab(); break;
+        case 'photos': renderPhotosTab(); break;
+        case 'library': renderLibraryTab(); break;
+        case 'ai': renderAiTab(); break;
+        case 'data': renderDataTab(); break;
+        default: renderProjectsTab(); break;
+      }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // ==============================
-    // 1. Projects
-    // ==============================
-    function getStatusClass(status) {
-      if (status === 'مكتمل') return 'status-done';
-      if (status === 'قيد التنفيذ') return 'status-progress';
-      return 'status-todo';
-    }
-
-    function renderProjects() {
-      const container = document.getElementById('projectsList');
-      if (state.projects.length === 0) {
-        container.innerHTML = `<div class="empty-state">لا توجد مشاريع مضافة حالياً. أضف أول مشروع من النموذج أعلاه.</div>`;
-        return;
-      }
-
-      container.innerHTML = state.projects.map((p, idx) => `
-        <div class="item-card">
-          <div class="item-top">
-            <div class="item-info">
-              <div class="item-title">${escapeHtml(p.title)}</div>
-              ${p.note ? `<div class="item-desc">${escapeHtml(p.note)}</div>` : ''}
+    function renderProjectsTab() {
+      const main = document.getElementById('appMain');
+      main.innerHTML = `
+        <div class="card">
+          <h2><span>📁 إضافة مشروع جديد</span><span class="badge">${state.projects.length}</span></h2>
+          <div class="col">
+            <input type="text" id="prjTitle" placeholder="اسم المشروع" />
+            <div class="grid-2">
+              <input type="text" id="prjCategory" placeholder="التصنيف (مثال: ويب، تداول، شخصي)" />
+              <select id="prjStatus">
+                <option value="نشط">نشط</option>
+                <option value="قيد التنفيذ">قيد التنفيذ</option>
+                <option value="مكتمل">مكتمل</option>
+                <option value="مؤجل">مؤجل</option>
+              </select>
             </div>
-            <div class="item-actions">
-              <button class="btn btn-edit" onclick="editProject(${idx})">تعديل</button>
-              <button class="btn btn-danger" onclick="deleteProject(${idx})">حذف</button>
-            </div>
-          </div>
-          <div class="status-row">
-            <span style="font-size:0.82rem; color:var(--text-muted);">الحالة:</span>
-            <select class="status-select ${getStatusClass(p.status)}" onchange="changeProjectStatus(${idx}, this.value)">
-              <option value="لم يبدأ" ${p.status === 'لم يبدأ' ? 'selected' : ''}>لم يبدأ</option>
-              <option value="قيد التنفيذ" ${p.status === 'قيد التنفيذ' ? 'selected' : ''}>قيد التنفيذ</option>
-              <option value="مكتمل" ${p.status === 'مكتمل' ? 'selected' : ''}>مكتمل</option>
-            </select>
+            <textarea id="prjContent" placeholder="الوصف أو الأمر / البرومبت (prompt / content)"></textarea>
+            <input type="text" id="prjNotes" placeholder="ملاحظات إضافية (اختياري)" />
+            <button type="button" class="btn btn-success btn-block" onclick="saveProject()">حفظ المشروع</button>
           </div>
         </div>
-      `).join('');
+        <div class="card">
+          <h2>قائمة المشاريع</h2>
+          ${state.projects.length === 0 ? '<p class="muted">لا توجد مشاريع محفوظة بعد.</p>' : state.projects.map(p => `
+            <div class="item-box">
+              <div class="item-head">
+                <div>
+                  <div class="item-title">${esc(p.title)}</div>
+                  <div class="muted">${esc(p.category)} • <span class="badge">${esc(p.status)}</span></div>
+                </div>
+                <button type="button" class="btn btn-danger btn-sm" onclick="deleteProject('${esc(p.id)}')">حذف</button>
+              </div>
+              ${p.content ? `<div class="pre-box">${esc(p.content)}</div>` : ''}
+              ${p.notes ? `<div class="muted">ملاحظة: ${esc(p.notes)}</div>` : ''}
+              <div class="row" style="margin-top:8px;">
+                <button type="button" class="btn btn-outline btn-sm" onclick="copyProjectPrompt('${esc(p.id)}')">نسخ المحتوى</button>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
     }
 
     function saveProject() {
-      const title = document.getElementById('projectTitle').value.trim();
-      const note = document.getElementById('projectNote').value.trim();
-      const status = document.getElementById('projectStatus').value;
-
+      const title = (document.getElementById('prjTitle')?.value || '').trim();
       if (!title) {
-        showToast('يرجى إدخال عنوان المشروع', true);
+        showToast('اكتب اسم المشروع أولاً', true);
         return;
       }
+      const category = (document.getElementById('prjCategory')?.value || '').trim() || 'عام';
+      const status = document.getElementById('prjStatus')?.value || 'نشط';
+      const content = (document.getElementById('prjContent')?.value || '').trim();
+      const notes = (document.getElementById('prjNotes')?.value || '').trim();
 
-      const projectObj = { title, note, status };
-      if (editingProjectIndex !== null) {
-        state.projects[editingProjectIndex] = projectObj;
-      } else {
-        state.projects.unshift(projectObj);
-      }
+      const item = normalizeProject({
+        id: 'prj_' + Date.now(),
+        title,
+        category,
+        status,
+        prompt: content,
+        content: content,
+        notes,
+        updatedAt: new Date().toISOString()
+      });
 
+      state.projects.unshift(item);
       saveAllToStorage();
-      resetProjectForm();
-      renderAll();
-      showToast('تم الحفظ بنجاح ✅');
+      renderProjectsTab();
+      showToast('تم حفظ المشروع');
     }
 
-    function editProject(idx) {
-      const p = state.projects[idx];
+    function deleteProject(id) {
+      state.projects = state.projects.filter(p => p.id !== id);
+      saveAllToStorage();
+      renderProjectsTab();
+      showToast('تم حذف المشروع');
+    }
+
+    function copyProjectPrompt(id) {
+      const p = state.projects.find(x => x.id === id);
       if (!p) return;
-      editingProjectIndex = idx;
-      document.getElementById('projectTitle').value = p.title;
-      document.getElementById('projectNote').value = p.note || '';
-      document.getElementById('projectStatus').value = p.status || 'لم يبدأ';
-      document.getElementById('saveProjectBtn').textContent = '💾 حفظ التعديلات';
-      document.getElementById('cancelProjectEditBtn').style.display = 'inline-flex';
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      copyText(p.content || p.prompt || '', 'تم نسخ محتوى المشروع');
     }
 
-    function resetProjectForm() {
-      editingProjectIndex = null;
-      document.getElementById('projectTitle').value = '';
-      document.getElementById('projectNote').value = '';
-      document.getElementById('projectStatus').value = 'لم يبدأ';
-      document.getElementById('saveProjectBtn').textContent = '+ إضافة المشروع';
-      document.getElementById('cancelProjectEditBtn').style.display = 'none';
-    }
-
-    function changeProjectStatus(idx, newStatus) {
-      if (!state.projects[idx]) return;
-      state.projects[idx].status = newStatus;
-      saveAllToStorage();
-      renderProjects();
-      showToast('تم تحديث حالة المشروع ✅');
-    }
-
-    function deleteProject(idx) {
-      if (!confirm('هل أنت متأكد من حذف هذا المشروع؟')) return;
-      state.projects.splice(idx, 1);
-      if (editingProjectIndex === idx) resetProjectForm();
-      saveAllToStorage();
-      renderAll();
-      showToast('تم الحذف بنجاح ✅');
-    }
-
-    // ==============================
-    // 2. Skills
-    // ==============================
-    function toggleSkillForm(forceOpen = null) {
-      const card = document.getElementById('skillFormCard');
-      const shouldOpen = forceOpen !== null ? forceOpen : !card.classList.contains('open');
-      card.classList.toggle('open', shouldOpen);
-      if (!shouldOpen) resetSkillFormFields();
-    }
-
-    function closeSkillForm() {
-      document.getElementById('skillFormCard').classList.remove('open');
-      resetSkillFormFields();
-    }
-
-    function resetSkillFormFields() {
-      editingSkillIndex = null;
-      document.getElementById('skillFormTitle').textContent = '✨ إضافة مهارة أو أمر مخصص';
-      document.getElementById('skillName').value = '';
-      document.getElementById('skillDesc').value = '';
-      document.getElementById('saveSkillBtn').textContent = '+ حفظ المهارة';
-    }
-
-    function renderSkills() {
-      const container = document.getElementById('skillsList');
-      if (state.skills.length === 0) {
-        container.innerHTML = `<div class="empty-state">لا توجد مهارات مضافة حالياً. اضغط على "إضافة مهارة جديدة".</div>`;
-        return;
-      }
-
-      container.innerHTML = state.skills.map((s, idx) => `
-        <div class="item-card">
-          <div class="item-top">
-            <div class="item-info">
-              <div class="item-title">✨ ${escapeHtml(s.name)}</div>
-              ${s.desc ? `<div class="item-desc">${escapeHtml(s.desc)}</div>` : ''}
-            </div>
-            <div class="item-actions">
-              <button class="btn btn-edit" onclick="editSkill(${idx})">تعديل</button>
-              <button class="btn btn-danger" onclick="deleteSkill(${idx})">حذف</button>
-            </div>
+    function renderSkillsTab() {
+      const main = document.getElementById('appMain');
+      main.innerHTML = `
+        <div class="card">
+          <h2><span>🧠 إضافة مهارة أو أمر ذكي</span><span class="badge">${state.skills.length}</span></h2>
+          <div class="col">
+            <input type="text" id="sklTitle" placeholder="اسم المهارة" />
+            <input type="text" id="sklTag" placeholder="الوسم / المجال (مثال: أمن، برمجة، تحليل)" />
+            <textarea id="sklContent" placeholder="نص المهارة أو الأمر (prompt / content)"></textarea>
+            <input type="text" id="sklNotes" placeholder="ملاحظات (اختياري)" />
+            <button type="button" class="btn btn-success btn-block" onclick="saveSkill()">حفظ المهارة</button>
           </div>
         </div>
-      `).join('');
+        <div class="card">
+          <h2>المهارات المحفوظة</h2>
+          ${state.skills.length === 0 ? '<p class="muted">لا توجد مهارات محفوظة بعد.</p>' : state.skills.map(s => `
+            <div class="item-box">
+              <div class="item-head">
+                <div>
+                  <div class="item-title">${esc(s.title)}</div>
+                  <div class="muted"><span class="badge">${esc(s.tag)}</span></div>
+                </div>
+                <button type="button" class="btn btn-danger btn-sm" onclick="deleteSkill('${esc(s.id)}')">حذف</button>
+              </div>
+              ${s.content ? `<div class="pre-box">${esc(s.content)}</div>` : ''}
+              ${s.notes ? `<div class="muted">ملاحظة: ${esc(s.notes)}</div>` : ''}
+              <div class="row" style="margin-top:8px;">
+                <button type="button" class="btn btn-outline btn-sm" onclick="copySkillPrompt('${esc(s.id)}')">نسخ الأمر</button>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
     }
 
     function saveSkill() {
-      const name = document.getElementById('skillName').value.trim();
-      const desc = document.getElementById('skillDesc').value.trim();
-
-      if (!name) {
-        showToast('يرجى إدخال اسم المهارة', true);
+      const title = (document.getElementById('sklTitle')?.value || '').trim();
+      if (!title) {
+        showToast('اكتب اسم المهارة أولاً', true);
         return;
       }
+      const tag = (document.getElementById('sklTag')?.value || '').trim() || 'عام';
+      const content = (document.getElementById('sklContent')?.value || '').trim();
+      const notes = (document.getElementById('sklNotes')?.value || '').trim();
 
-      const skillObj = { name, desc };
-      if (editingSkillIndex !== null) {
-        state.skills[editingSkillIndex] = skillObj;
-      } else {
-        state.skills.unshift(skillObj);
-      }
+      const item = normalizeSkill({
+        id: 'skl_' + Date.now(),
+        title,
+        tag,
+        prompt: content,
+        content: content,
+        notes,
+        updatedAt: new Date().toISOString()
+      });
 
+      state.skills.unshift(item);
       saveAllToStorage();
-      closeSkillForm();
-      renderAll();
-      showToast('تم الحفظ بنجاح ✅');
+      renderSkillsTab();
+      showToast('تم حفظ المهارة');
     }
 
-    function editSkill(idx) {
-      const s = state.skills[idx];
+    function deleteSkill(id) {
+      state.skills = state.skills.filter(s => s.id !== id);
+      saveAllToStorage();
+      renderSkillsTab();
+      showToast('تم حذف المهارة');
+    }
+
+    function copySkillPrompt(id) {
+      const s = state.skills.find(x => x.id === id);
       if (!s) return;
-      editingSkillIndex = idx;
-      document.getElementById('skillFormTitle').textContent = '✏️ تعديل المهارة';
-      document.getElementById('skillName').value = s.name;
-      document.getElementById('skillDesc').value = s.desc || '';
-      document.getElementById('saveSkillBtn').textContent = '💾 حفظ التعديلات';
-      toggleSkillForm(true);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      copyText(s.content || s.prompt || '', 'تم نسخ المهارة');
     }
 
-    function deleteSkill(idx) {
-      if (!confirm('هل أنت متأكد من حذف هذه المهارة؟')) return;
-      state.skills.splice(idx, 1);
-      if (editingSkillIndex === idx) closeSkillForm();
-      saveAllToStorage();
-      renderAll();
-      showToast('تم الحذف بنجاح ✅');
-    }
-
-    // ==============================
-    // 3. Apps
-    // ==============================
-    function toggleAppForm(forceOpen = null) {
-      const card = document.getElementById('appFormCard');
-      const shouldOpen = forceOpen !== null ? forceOpen : !card.classList.contains('open');
-      card.classList.toggle('open', shouldOpen);
-      if (!shouldOpen) resetAppFormFields();
-    }
-
-    function closeAppForm() {
-      document.getElementById('appFormCard').classList.remove('open');
-      resetAppFormFields();
-    }
-
-    function resetAppFormFields() {
-      editingAppIndex = null;
-      document.getElementById('appFormTitle').textContent = '⊞ إضافة تطبيق أو موقع للوصول السريع';
-      document.getElementById('appIcon').value = '';
-      document.getElementById('appName').value = '';
-      document.getElementById('appUrl').value = '';
-      document.getElementById('saveAppBtn').textContent = '+ حفظ التطبيق';
-    }
-
-    function renderApps() {
-      const grid = document.getElementById('appsGrid');
-      if (state.apps.length === 0) {
-        grid.innerHTML = `<div class="empty-state" style="grid-column: 1 / -1;">لا توجد تطبيقات مضافة حالياً. اضغط على "إضافة تطبيق أو موقع جديد".</div>`;
+    function openAppInfoHelper(packageName) {
+      const pkg = String(packageName || '').trim();
+      if (!pkg) {
+        showToast('لا يوجد اسم حزمة (Package Name) لهذا التطبيق', true);
         return;
       }
+      copyText(pkg, 'تم نسخ اسم الحزمة: ' + pkg + ' — افتح إعدادات الهاتف ثم التطبيقات وابحث عنه.');
+    }
 
-      grid.innerHTML = state.apps.map((a, idx) => `
-        <div class="app-tile">
-          <a class="app-tile-link" href="${escapeHtml(a.url)}" target="_blank" rel="noopener noreferrer">
-            <div class="app-icon">${escapeHtml(a.icon || '⊞')}</div>
-            <div class="app-name">${escapeHtml(a.name)}</div>
-            <div class="app-open-text">فتح التطبيق ↗</div>
-          </a>
-          <div class="app-tile-actions">
-            <button class="btn btn-edit btn-sm" onclick="editApp(${idx})">تعديل</button>
-            <button class="btn btn-danger btn-sm" onclick="deleteApp(${idx})">حذف</button>
+    function renderAppsTab() {
+      const main = document.getElementById('appMain');
+      main.innerHTML = `
+        <div class="card">
+          <h2><span>📱 إضافة تطبيق أو اختصار</span><span class="badge">${state.apps.length}</span></h2>
+          <div class="col">
+            <input type="text" id="appTitle" placeholder="اسم التطبيق" />
+            <div class="grid-2">
+              <input type="text" id="appPkg" placeholder="اسم الحزمة (مثال: com.stark.rabee_securities)" />
+              <input type="text" id="appCategory" placeholder="التصنيف" />
+            </div>
+            <input type="url" id="appUrl" placeholder="الرابط (اختياري https://...)" />
+            <textarea id="appContent" placeholder="وصف أو أمر/ملاحظة مرتبطة بالتطبيق (prompt / content)"></textarea>
+            <button type="button" class="btn btn-success btn-block" onclick="saveApp()">حفظ التطبيق</button>
           </div>
         </div>
-      `).join('');
+        <div class="card">
+          <h2>التطبيقات المحفوظة</h2>
+          ${state.apps.length === 0 ? '<p class="muted">لا توجد تطبيقات محفوظة بعد.</p>' : state.apps.map(a => `
+            <div class="item-box">
+              <div class="item-head">
+                <div>
+                  <div class="item-title">${esc(a.title)}</div>
+                  <div class="muted">${esc(a.category)} ${a.packageName ? `• ${esc(a.packageName)}` : ''}</div>
+                </div>
+                <button type="button" class="btn btn-danger btn-sm" onclick="deleteApp('${esc(a.id)}')">حذف</button>
+              </div>
+              ${a.content ? `<div class="pre-box">${esc(a.content)}</div>` : ''}
+              <div class="row" style="margin-top:8px;">
+                ${a.url ? `<a class="btn btn-primary btn-sm" href="${esc(a.url)}" target="_blank" rel="noopener noreferrer">فتح الرابط</a>` : ''}
+                ${a.packageName ? `<button type="button" class="btn btn-outline btn-sm" onclick="openAppInfoHelper('${esc(a.packageName)}')">مساعد معلومات التطبيق</button>` : ''}
+                ${a.content ? `<button type="button" class="btn btn-outline btn-sm" onclick="copyAppContent('${esc(a.id)}')">نسخ الوصف</button>` : ''}
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
     }
 
     function saveApp() {
-      let icon = document.getElementById('appIcon').value.trim();
-      const name = document.getElementById('appName').value.trim();
-      let url = document.getElementById('appUrl').value.trim();
-
-      if (!name) {
-        showToast('يرجى إدخال اسم التطبيق', true);
+      const title = (document.getElementById('appTitle')?.value || '').trim();
+      if (!title) {
+        showToast('اكتب اسم التطبيق أولاً', true);
         return;
       }
-      if (!url) {
-        showToast('يرجى إدخال رابط التطبيق', true);
-        return;
-      }
+      const packageName = (document.getElementById('appPkg')?.value || '').trim();
+      const category = (document.getElementById('appCategory')?.value || '').trim() || 'أدوات';
+      const url = (document.getElementById('appUrl')?.value || '').trim();
+      const content = (document.getElementById('appContent')?.value || '').trim();
 
-      if (!icon) icon = '⊞';
-      url = normalizeUrl(url);
+      const item = normalizeApp({
+        id: 'app_' + Date.now(),
+        title,
+        packageName,
+        category,
+        url,
+        prompt: content,
+        content: content,
+        updatedAt: new Date().toISOString()
+      });
 
-      const appObj = { icon, name, url };
-      if (editingAppIndex !== null) {
-        state.apps[editingAppIndex] = appObj;
-      } else {
-        state.apps.unshift(appObj);
-      }
-
+      state.apps.unshift(item);
       saveAllToStorage();
-      closeAppForm();
-      renderAll();
-      showToast('تم الحفظ بنجاح ✅');
+      renderAppsTab();
+      showToast('تم حفظ التطبيق');
     }
 
-    function editApp(idx) {
-      const a = state.apps[idx];
+    function deleteApp(id) {
+      state.apps = state.apps.filter(a => a.id !== id);
+      saveAllToStorage();
+      renderAppsTab();
+      showToast('تم حذف التطبيق');
+    }
+
+    function copyAppContent(id) {
+      const a = state.apps.find(x => x.id === id);
       if (!a) return;
-      editingAppIndex = idx;
-      document.getElementById('appFormTitle').textContent = '✏️ تعديل التطبيق';
-      document.getElementById('appIcon').value = a.icon || '';
-      document.getElementById('appName').value = a.name || '';
-      document.getElementById('appUrl').value = a.url || '';
-      document.getElementById('saveAppBtn').textContent = '💾 حفظ التعديلات';
-      toggleAppForm(true);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      copyText(a.content || a.prompt || '', 'تم نسخ وصف التطبيق');
     }
 
-    function deleteApp(idx) {
-      if (!confirm('هل أنت متأكد من حذف هذا التطبيق؟')) return;
-      state.apps.splice(idx, 1);
-      if (editingAppIndex === idx) closeAppForm();
+    function renderSecurityTab() {
+      const main = document.getElementById('appMain');
+      const doneCount = state.securityChecks.filter(c => c.done).length;
+      main.innerHTML = `
+        <div class="card">
+          <h2><span>🛡️ فحص الروابط (VirusTotal)</span></h2>
+          <div class="col">
+            <input type="text" id="secScanInput" placeholder="الصق رابطاً أو هاش ملف لفحصه..." />
+            <div class="grid-2">
+              <button type="button" class="btn btn-primary" onclick="openVirusTotalSearch()">فحص في VirusTotal</button>
+              <a class="btn btn-outline" href="https://myactivity.google.com/results-about-you" target="_blank" rel="noopener noreferrer">النتائج المتعلقة بك</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2><span>قائمة التحقق الأمني</span><span class="badge badge-ok">${doneCount} / ${state.securityChecks.length}</span></h2>
+          <div class="row" style="margin-bottom:8px;">
+            <input type="text" id="newSecCheckTitle" placeholder="إضافة بند تحقق جديد..." style="flex:1;" />
+            <button type="button" class="btn btn-success" onclick="addSecurityCheck()">إضافة</button>
+          </div>
+          ${state.securityChecks.map(c => `
+            <div class="check-row">
+              <label>
+                <input type="checkbox" ${c.done ? 'checked' : ''} onchange="toggleSecurityCheck('${esc(c.id)}')" />
+                <span style="${c.done ? 'text-decoration:line-through;color:var(--muted);' : ''}">${esc(c.title)}</span>
+              </label>
+              <button type="button" class="btn btn-danger btn-sm" onclick="deleteSecurityCheck('${esc(c.id)}')">حذف</button>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function openVirusTotalSearch() {
+      const q = (document.getElementById('secScanInput')?.value || '').trim();
+      const target = q
+        ? 'https://www.virustotal.com/gui/search/' + encodeURIComponent(q)
+        : 'https://www.virustotal.com/gui/home/url';
+      window.open(target, '_blank', 'noopener,noreferrer');
+    }
+
+    function addSecurityCheck() {
+      const title = (document.getElementById('newSecCheckTitle')?.value || '').trim();
+      if (!title) return;
+      state.securityChecks.unshift({
+        id: 'sec_' + Date.now(),
+        title,
+        done: false
+      });
       saveAllToStorage();
-      renderAll();
-      showToast('تم الحذف بنجاح ✅');
+      renderSecurityTab();
+      showToast('تمت إضافة البند');
     }
 
-    // ==============================
-    // 4. Security
-    // ==============================
-    function renderSecurityChecklist() {
-      const container = document.getElementById('securityChecklist');
-      container.innerHTML = SECURITY_ITEMS.map(item => {
-        const checked = !!state.securityChecklist[item.id];
-        return `
-          <label class="checklist-item">
-            <span class="checklist-text">${escapeHtml(item.text)}</span>
-            <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleSecurityItem('${item.id}', this.checked)" />
-          </label>
-        `;
-      }).join('');
-    }
-
-    function toggleSecurityItem(id, checked) {
-      state.securityChecklist[id] = !!checked;
+    function toggleSecurityCheck(id) {
+      const item = state.securityChecks.find(c => c.id === id);
+      if (!item) return;
+      item.done = !item.done;
       saveAllToStorage();
+      renderSecurityTab();
     }
 
-    function resetSecurityChecklist() {
-      if (!confirm('هل أنت متأكد من إعادة تعيين جميع علامات قائمة التحقق الأمني؟')) return;
-      state.securityChecklist = {};
+    function deleteSecurityCheck(id) {
+      state.securityChecks = state.securityChecks.filter(c => c.id !== id);
       saveAllToStorage();
-      renderSecurityChecklist();
-      showToast('تمت إعادة تعيين القائمة ✅');
+      renderSecurityTab();
     }
 
-    function smartScanUrl() {
-      const input = document.getElementById('scanUrlInput').value.trim();
-      const box = document.getElementById('scanResult');
-      if (!input) {
-        showToast('يرجى لصق الرابط أولاً', true);
+    function renderPhoneTab() {
+      const main = document.getElementById('appMain');
+      main.innerHTML = `
+        <div class="card">
+          <h2><span>🔋 صحة الهاتف وجدول الفحص</span></h2>
+          <div class="grid-2" style="margin-bottom:10px;">
+            <div>
+              <label class="muted">تكرار الفحص (أيام)</label>
+              <input type="number" id="scanScheduleInput" min="1" value="${esc(state.appScanSchedule)}" />
+            </div>
+            <div>
+              <label class="muted">آخر فحص</label>
+              <input type="date" id="scanLastDateInput" value="${esc(state.appScanLastDate)}" />
+            </div>
+          </div>
+          <div class="grid-2">
+            <button type="button" class="btn btn-primary" onclick="saveScanSchedule()">حفظ الجدول</button>
+            <button type="button" class="btn btn-success" onclick="markScanDoneToday()">تم الفحص اليوم</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2><span>التطبيقات الثقيلة</span><span class="badge">${state.heavyApps.length}</span></h2>
+          <div class="row" style="margin-bottom:8px;">
+            <input type="text" id="heavyAppName" placeholder="اسم التطبيق الثقيل" style="flex:1;" />
+            <input type="text" id="heavyAppSize" placeholder="الحجم / الملاحظة" style="flex:1;" />
+            <button type="button" class="btn btn-warning" onclick="addHeavyApp()">إضافة</button>
+          </div>
+          ${state.heavyApps.length === 0 ? '<p class="muted">لا توجد تطبيقات مسجلة.</p>' : state.heavyApps.map((h, i) => `
+            <div class="check-row">
+              <span><strong>${esc(h.name || h)}</strong> ${h.size ? `<span class="muted">(${esc(h.size)})</span>` : ''}</span>
+              <button type="button" class="btn btn-danger btn-sm" onclick="removeHeavyApp(${i})">حذف</button>
+            </div>
+          `).join('')}
+        </div>
+
+        <div class="card">
+          <h2><span>التطبيقات المراقَبة</span><span class="badge">${state.monitoredApps.length}</span></h2>
+          <div class="row" style="margin-bottom:8px;">
+            <input type="text" id="monitoredAppName" placeholder="اسم التطبيق أو الحزمة" style="flex:1;" />
+            <button type="button" class="btn btn-primary" onclick="addMonitoredApp()">إضافة</button>
+          </div>
+          ${state.monitoredApps.length === 0 ? '<p class="muted">لا توجد تطبيقات مراقَبة.</p>' : state.monitoredApps.map((m, i) => `
+            <div class="check-row">
+              <span>${esc(m.name || m)}</span>
+              <button type="button" class="btn btn-danger btn-sm" onclick="removeMonitoredApp(${i})">حذف</button>
+            </div>
+          `).join('')}
+        </div>
+
+        <div class="card">
+          <h2><span>سجل التنظيف</span><span class="badge">${state.cleanLog.length}</span></h2>
+          <div class="row" style="margin-bottom:8px;">
+            <input type="text" id="cleanLogNote" placeholder="ما الذي تم تنظيفه؟" style="flex:1;" />
+            <button type="button" class="btn btn-success" onclick="addCleanLog()">تسجيل</button>
+          </div>
+          ${state.cleanLog.length === 0 ? '<p class="muted">السجل فارغ.</p>' : state.cleanLog.map((l, i) => `
+            <div class="check-row">
+              <span>${esc(l.note || l)} <span class="muted">(${esc(l.date || '')})</span></span>
+              <button type="button" class="btn btn-danger btn-sm" onclick="removeCleanLog(${i})">حذف</button>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function saveScanSchedule() {
+      const days = Number(document.getElementById('scanScheduleInput')?.value || 7);
+      const last = document.getElementById('scanLastDateInput')?.value || '';
+      state.appScanSchedule = days > 0 ? days : 7;
+      state.appScanLastDate = last;
+      saveAllToStorage();
+      showToast('تم حفظ جدول الفحص');
+    }
+
+    function markScanDoneToday() {
+      state.appScanLastDate = new Date().toISOString().slice(0, 10);
+      saveAllToStorage();
+      renderPhoneTab();
+      showToast('تم تسجيل فحص اليوم');
+    }
+
+    function addHeavyApp() {
+      const name = (document.getElementById('heavyAppName')?.value || '').trim();
+      const size = (document.getElementById('heavyAppSize')?.value || '').trim();
+      if (!name) return;
+      state.heavyApps.unshift({ name, size });
+      saveAllToStorage();
+      renderPhoneTab();
+    }
+
+    function removeHeavyApp(idx) {
+      state.heavyApps.splice(idx, 1);
+      saveAllToStorage();
+      renderPhoneTab();
+    }
+
+    function addMonitoredApp() {
+      const name = (document.getElementById('monitoredAppName')?.value || '').trim();
+      if (!name) return;
+      state.monitoredApps.unshift({ name });
+      saveAllToStorage();
+      renderPhoneTab();
+    }
+
+    function removeMonitoredApp(idx) {
+      state.monitoredApps.splice(idx, 1);
+      saveAllToStorage();
+      renderPhoneTab();
+    }
+
+    function addCleanLog() {
+      const note = (document.getElementById('cleanLogNote')?.value || '').trim();
+      if (!note) return;
+      state.cleanLog.unshift({ note, date: new Date().toISOString().slice(0, 10) });
+      saveAllToStorage();
+      renderPhoneTab();
+    }
+
+    function removeCleanLog(idx) {
+      state.cleanLog.splice(idx, 1);
+      saveAllToStorage();
+      renderPhoneTab();
+    }
+
+    function renderPhotosTab() {
+      const main = document.getElementById('appMain');
+      main.innerHTML = `
+        <div class="card">
+          <h2><span>🖼️ أرشيف الصور</span><span class="badge">${state.photos.length}</span></h2>
+          <div class="col">
+            <input type="text" id="photoTitle" placeholder="عنوان الصورة أو الوصف" />
+            <input type="url" id="photoUrl" placeholder="رابط الصورة (https://...)" />
+            <button type="button" class="btn btn-success btn-block" onclick="savePhotoItem()">حفظ مرجع الصورة</button>
+          </div>
+          ${state.photos.length === 0 ? '<p class="muted" style="margin-top:10px;">لا توجد صور محفوظة بعد.</p>' : `
+            <div class="photo-grid">
+              ${state.photos.map((p, i) => `
+                <div class="photo-card">
+                  ${p.url ? `<img src="${esc(p.url)}" alt="${esc(p.title)}" onerror="this.style.display='none'" />` : ''}
+                  <div class="p-body">
+                    <div class="item-title" style="font-size:0.86rem;">${esc(p.title || 'صورة')}</div>
+                    <div class="row" style="margin-top:6px;">
+                      ${p.url ? `<a class="btn btn-primary btn-sm" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">فتح</a>` : ''}
+                      <button type="button" class="btn btn-danger btn-sm" onclick="deletePhotoItem(${i})">حذف</button>
+                    </div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    function savePhotoItem() {
+      const title = (document.getElementById('photoTitle')?.value || '').trim();
+      const url = (document.getElementById('photoUrl')?.value || '').trim();
+      if (!title && !url) {
+        showToast('أدخل عنواناً أو رابطاً للصورة', true);
         return;
       }
+      state.photos.unshift({ id: 'pho_' + Date.now(), title: title || 'صورة', url });
+      saveAllToStorage();
+      renderPhotosTab();
+      showToast('تم حفظ الصورة');
+    }
 
-      const lower = input.toLowerCase();
-      const warnings = [];
-      if (!lower.startsWith('https://')) warnings.push('الرابط لا يستخدم بروتوكول HTTPS المشفّر.');
-      if (/\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}/.test(lower)) warnings.push('يستخدم عنوان IP مباشر بدلاً من اسم نطاق معروف.');
-      if (/(bit\.ly|tinyurl\.com|t\.co|shorturl|is\.gd)/.test(lower)) warnings.push('رابط مختصر قد يخفي الوجهة الحقيقية.');
-      if (lower.includes('@')) warnings.push('يحتوي على الرمز @ المستخدم أحياناً في روابط التصيد.');
+    function deletePhotoItem(idx) {
+      state.photos.splice(idx, 1);
+      saveAllToStorage();
+      renderPhotosTab();
+    }
 
-      box.style.display = 'block';
-      if (warnings.length === 0) {
-        box.style.background = 'rgba(16, 185, 129, 0.14)';
-        box.style.border = '1px solid #10b981';
-        box.style.color = '#a7f3d0';
-        box.innerHTML = '✅ لم تظهر مؤشرات خطورة أولية. يُنصح دائماً بالتأكد عبر VirusTotal للروابط غير المعروفة.';
-      } else {
-        box.style.background = 'rgba(239, 68, 68, 0.14)';
-        box.style.border = '1px solid #ef4444';
-        box.style.color = '#fecaca';
-        box.innerHTML = '⚠️ تنبيهات أولية:<br>' + warnings.map(w => '• ' + w).join('<br>');
+    function copyDocBody(index) {
+      const d = state.docs[index];
+      if (!d) return;
+      copyText(d.body || '', 'تم النسخ');
+    }
+
+    function renderLibraryTab() {
+      const main = document.getElementById('appMain');
+      main.innerHTML = `
+        <div class="card">
+          <h2><span>📚 مكتبتي (المستندات والمراجع)</span><span class="badge">${state.docs.length}</span></h2>
+          <div class="col">
+            <input type="text" id="docTitle" placeholder="عنوان المستند أو الملاحظة" />
+            <input type="url" id="docUrl" placeholder="رابط خارجي (اختياري)" />
+            <textarea id="docBody" placeholder="المحتوى أو الملخص"></textarea>
+            <button type="button" class="btn btn-success btn-block" onclick="saveDocItem()">حفظ في المكتبة</button>
+          </div>
+        </div>
+        <div class="card">
+          <h2>العناصر المحفوظة</h2>
+          ${state.docs.length === 0 ? '<p class="muted">المكتبة فارغة حالياً.</p>' : state.docs.map((d, i) => `
+            <div class="item-box">
+              <div class="item-head">
+                <div class="item-title">${esc(d.title || 'مستند')}</div>
+                <button type="button" class="btn btn-danger btn-sm" onclick="deleteDocItem(${i})">حذف</button>
+              </div>
+              ${d.body ? `<div class="pre-box">${esc(d.body)}</div>` : ''}
+              <div class="row">
+                ${d.url ? `<a class="btn btn-primary btn-sm" href="${esc(d.url)}" target="_blank" rel="noopener noreferrer">فتح الرابط</a>` : ''}
+                ${d.body ? `<button type="button" class="btn btn-outline btn-sm" onclick="copyDocBody(${i})">نسخ</button>` : ''}
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function saveDocItem() {
+      const title = (document.getElementById('docTitle')?.value || '').trim();
+      const url = (document.getElementById('docUrl')?.value || '').trim();
+      const body = (document.getElementById('docBody')?.value || '').trim();
+      if (!title && !body) {
+        showToast('أدخل عنواناً أو محتوى', true);
+        return;
       }
+      state.docs.unshift({ id: 'doc_' + Date.now(), title: title || 'مستند', url, body });
+      saveAllToStorage();
+      renderLibraryTab();
+      showToast('تم الحفظ في المكتبة');
     }
 
-    function openVirusTotal() {
-      const url = document.getElementById('scanUrlInput').value.trim();
-      if (url) {
-        const encoded = encodeURIComponent(url);
-        window.open(`https://www.virustotal.com/gui/search/${encoded}`, '_blank', 'noopener,noreferrer');
-      } else {
-        window.open('https://www.virustotal.com/gui/home/url', '_blank', 'noopener,noreferrer');
+    function deleteDocItem(idx) {
+      state.docs.splice(idx, 1);
+      saveAllToStorage();
+      renderLibraryTab();
+    }
+
+    function buildDailyDashboardReply(question) {
+      const secDone = state.securityChecks.filter(c => c.done).length;
+      const secTotal = state.securityChecks.length;
+      const parts = [
+        'لوحة اليوم السريعة:',
+        '• المشاريع: ' + state.projects.length,
+        '• المهارات: ' + state.skills.length,
+        '• التطبيقات: ' + state.apps.length,
+        '• الأمن: ' + secDone + ' من ' + secTotal + ' مكتمل',
+        '• التطبيقات الثقيلة: ' + state.heavyApps.length + ' | المراقَبة: ' + state.monitoredApps.length,
+        '• آخر فحص هاتف: ' + (state.appScanLastDate || 'غير مسجل')
+      ];
+      if (state.aiCustomRules) {
+        parts.push('\nقواعدك المفعّلة:\n' + state.aiCustomRules);
       }
-    }
-
-    function copyText(text) {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(() => {
-          showToast(`تم نسخ الكود: ${text} ✅`);
-        }).catch(() => fallbackCopy(text));
-      } else {
-        fallbackCopy(text);
+      if (question) {
+        parts.push('\nسؤالك: ' + question);
       }
+      return parts.join('\n');
     }
 
-    function fallbackCopy(text) {
-      const temp = document.createElement('textarea');
-      temp.value = text;
-      document.body.appendChild(temp);
-      temp.select();
-      document.execCommand('copy');
-      document.body.removeChild(temp);
-      showToast(`تم نسخ الكود: ${text} ✅`);
+    function renderAiTab() {
+      const main = document.getElementById('appMain');
+      const secDone = state.securityChecks.filter(c => c.done).length;
+      main.innerHTML = `
+        <div class="card">
+          <h2><span>🤖 لوحة اليوم</span></h2>
+          <div class="grid-3">
+            <div class="stat-box"><div class="stat-val">${state.projects.length}</div><div class="stat-lbl">مشاريع</div></div>
+            <div class="stat-box"><div class="stat-val">${state.skills.length}</div><div class="stat-lbl">مهارات</div></div>
+            <div class="stat-box"><div class="stat-val">${state.apps.length}</div><div class="stat-lbl">تطبيقات</div></div>
+            <div class="stat-box"><div class="stat-val">${secDone}/${state.securityChecks.length}</div><div class="stat-lbl">الأمن</div></div>
+            <div class="stat-box"><div class="stat-val">${state.docs.length}</div><div class="stat-lbl">المكتبة</div></div>
+            <div class="stat-box"><div class="stat-val">${state.photos.length}</div><div class="stat-lbl">الصور</div></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2><span>قواعد العقل الذكي المخصصة</span></h2>
+          <textarea id="aiRulesInput" placeholder="اكتب قواعدك وتفضيلاتك الدائمة هنا...">${esc(state.aiCustomRules)}</textarea>
+          <div class="row" style="margin-top:8px;">
+            <button type="button" class="btn btn-success" onclick="handleSaveAiRules()">حفظ القواعد</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2><span>المحادثة السريعة</span><button type="button" class="btn btn-danger btn-sm" onclick="clearAiChat()">مسح السجل</button></h2>
+          <div class="chat-box" id="aiChatBox">
+            ${state.aiChat.length === 0 ? '<p class="muted">ابدأ بسؤال أو اضغط ملخص اليوم.</p>' : state.aiChat.map(m => `
+              <div class="msg ${m.role === 'user' ? 'msg-user' : 'msg-ai'}">${esc(m.text)}</div>
+            `).join('')}
+          </div>
+          <div class="row">
+            <input type="text" id="aiPromptInput" placeholder="اكتب سؤالك أو ملاحظتك..." style="flex:1;" />
+            <button type="button" class="btn btn-primary" onclick="sendAiMessage()">إرسال</button>
+          </div>
+        </div>
+      `;
     }
 
-    // ==============================
-    // 5. Backup Export & Import
-    // ==============================
-    function exportBackup() {
-      const payload = {
-        version: '2.1',
+    function handleSaveAiRules() {
+      state.aiCustomRules = (document.getElementById('aiRulesInput')?.value || '').trim();
+      saveAiRules();
+      showToast('تم حفظ قواعد العقل الذكي');
+    }
+
+    function sendAiMessage() {
+      const input = document.getElementById('aiPromptInput');
+      const text = (input?.value || '').trim();
+      if (!text) return;
+      state.aiChat.push({ role: 'user', text, time: new Date().toISOString() });
+      const reply = buildDailyDashboardReply(text);
+      state.aiChat.push({ role: 'ai', text: reply, time: new Date().toISOString() });
+      saveAiChat();
+      renderAiTab();
+    }
+
+    function clearAiChat() {
+      state.aiChat = [];
+      saveAiChat();
+      renderAiTab();
+      showToast('تم مسح سجل المحادثة');
+    }
+
+    function renderDataTab() {
+      const main = document.getElementById('appMain');
+      main.innerHTML = `
+        <div class="card">
+          <h2><span>💾 النسخ الاحتياطي المحلي (JSON)</span></h2>
+          <div class="grid-2">
+            <button type="button" class="btn btn-warning" onclick="exportBackup()">تصدير نسخة احتياطية</button>
+            <label class="btn btn-outline" style="cursor:pointer;">
+              استيراد نسخة احتياطية
+              <input type="file" accept=".json,application/json" style="display:none;" onchange="importBackup(event)" />
+            </label>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2><span>☁️ Google Drive (اختياري)</span></h2>
+          <p class="muted" style="margin-bottom:8px;">
+            الحالة: ${isGoogleReady() ? (gAccessToken ? 'متصل' : 'جاهز لتسجيل الدخول') : 'أضف GOOGLE_CLIENT_ID داخل الكود لتفعيل الربط'}
+          </p>
+          <div class="grid-3">
+            <button type="button" class="btn btn-primary btn-sm" onclick="gSignIn()">تسجيل الدخول</button>
+            <button type="button" class="btn btn-success btn-sm" onclick="gUploadBackup()">رفع نسخة</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="gListBackups()">عرض النسخ</button>
+          </div>
+          <div id="gDriveList" style="margin-top:10px;"></div>
+        </div>
+
+        <div class="card">
+          <h2><span>🧩 إدارة الإضافات والأقسام</span></h2>
+          ${PLUGINS.map(p => `
+            <div class="check-row">
+              <span>${esc(p.icon)} <strong>${esc(p.name)}</strong> ${p.locked ? '<span class="badge badge-ok">أساسي</span>' : ''}</span>
+              <button type="button" class="btn ${p.enabled ? 'btn-success' : 'btn-outline'} btn-sm" onclick="togglePlugin('${esc(p.id)}')" ${p.locked ? 'disabled' : ''}>
+                ${p.locked ? 'مفعّل دائماً' : (p.enabled ? 'مفعّل' : 'معطّل')}
+              </button>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function buildBackupJSON() {
+      applyPluginsState();
+      return JSON.stringify({
+        version: 1,
         exportedAt: new Date().toISOString(),
         projects: state.projects,
         skills: state.skills,
         apps: state.apps,
-        securityChecklist: state.securityChecklist
-      };
+        securityChecks: state.securityChecks,
+        photos: state.photos,
+        docs: state.docs,
+        heavyApps: state.heavyApps,
+        cleanLog: state.cleanLog,
+        monitoredApps: state.monitoredApps,
+        appScanSchedule: state.appScanSchedule,
+        appScanLastDate: state.appScanLastDate,
+        pluginsState: state.pluginsState,
+        aiChat: state.aiChat,
+        aiCustomRules: state.aiCustomRules
+      }, null, 2);
+    }
 
-      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    function exportBackup() {
+      const jsonText = buildBackupJSON();
+      const blob = new Blob([jsonText], { type: 'application/json;charset=utf-8' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
-      const today = new Date().toISOString().slice(0, 10);
       a.href = url;
-      a.download = `projects-backup-${today}.json`;
+      a.download = 'command-center-backup-' + new Date().toISOString().slice(0, 10) + '.json';
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
-      showToast('تم تصدير النسخة الاحتياطية بنجاح ✅');
+      showToast('تم تصدير النسخة الاحتياطية بنجاح');
+    }
+
+    function applyImportedData(data) {
+      if (!data || typeof data !== 'object' || Array.isArray(data)) {
+        showToast('ملف JSON تالف، لم تُمسح بياناتك', true);
+        return false;
+      }
+
+      if (Array.isArray(data.projects)) {
+        state.projects = data.projects.map(normalizeProject);
+      }
+      if (Array.isArray(data.skills)) {
+        state.skills = data.skills.map(normalizeSkill);
+      }
+      if (Array.isArray(data.apps)) {
+        state.apps = data.apps.map(normalizeApp);
+      }
+
+      const incomingChecks = Array.isArray(data.securityChecks)
+        ? data.securityChecks
+        : (Array.isArray(data.securityChecklist) ? data.securityChecklist : null);
+      if (incomingChecks) {
+        state.securityChecks = incomingChecks.map(c => ({
+          id: String((c && c.id) || ('sec_' + Math.random().toString(36).slice(2, 7))),
+          title: String((c && (c.title || c.text || c.label)) || ''),
+          done: Boolean(c && (c.done || c.checked))
+        }));
+      }
+
+      if (Array.isArray(data.photos)) {
+        state.photos = data.photos;
+      }
+      if (Array.isArray(data.docs)) {
+        state.docs = data.docs;
+      }
+      if (Array.isArray(data.heavyApps)) {
+        state.heavyApps = data.heavyApps;
+      }
+      if (Array.isArray(data.cleanLog)) {
+        state.cleanLog = data.cleanLog;
+      }
+      if (Array.isArray(data.monitoredApps)) {
+        state.monitoredApps = data.monitoredApps;
+      }
+      if (data.appScanSchedule !== undefined && Number(data.appScanSchedule) > 0) {
+        state.appScanSchedule = Number(data.appScanSchedule);
+      }
+      if (typeof data.appScanLastDate === 'string') {
+        state.appScanLastDate = data.appScanLastDate;
+      }
+      if (data.pluginsState && typeof data.pluginsState === 'object' && !Array.isArray(data.pluginsState)) {
+        const nextPluginsState = { ...state.pluginsState };
+        Object.keys(data.pluginsState).forEach(k => {
+          nextPluginsState[k] = Boolean(data.pluginsState[k]);
+        });
+        PLUGINS.forEach(p => {
+          if (p.locked) {
+            nextPluginsState[p.id] = true;
+          }
+        });
+        state.pluginsState = nextPluginsState;
+        applyPluginsState();
+      }
+      if (Array.isArray(data.aiChat)) {
+        state.aiChat = data.aiChat;
+      }
+      if (typeof data.aiCustomRules === 'string') {
+        state.aiCustomRules = data.aiCustomRules;
+      }
+
+      saveAllToStorage();
+      renderNav();
+      switchTab(state.activeTab || 'data');
+      showToast('تم استيراد النسخة الاحتياطية بنجاح');
+      return true;
     }
 
     function importBackup(event) {
-      const file = event.target.files[0];
+      const file = event && event.target && event.target.files ? event.target.files[0] : null;
       if (!file) return;
-
       const reader = new FileReader();
-      reader.onload = function (e) {
+      reader.onload = function(e) {
         try {
-          const data = JSON.parse(e.target.result);
-          if (!data || typeof data !== 'object') {
-            throw new Error('صيغة الملف غير صالحة');
-          }
-
-          const hasValidSection =
-            Array.isArray(data.projects) ||
-            Array.isArray(data.skills) ||
-            Array.isArray(data.apps) ||
-            (data.securityChecklist && typeof data.securityChecklist === 'object');
-
-          if (!hasValidSection) {
-            throw new Error('الملف لا يحتوي على بيانات صالحة للتطبيق');
-          }
-
-          if (Array.isArray(data.projects)) {
-            state.projects = data.projects.map(normalizeProject);
-          }
-          if (Array.isArray(data.skills)) {
-            state.skills = data.skills.map(normalizeSkill);
-          }
-          if (Array.isArray(data.apps)) {
-            state.apps = data.apps.map(normalizeApp);
-          }
-          if (data.securityChecklist && typeof data.securityChecklist === 'object' && !Array.isArray(data.securityChecklist)) {
-            state.securityChecklist = data.securityChecklist;
-          }
-
-          saveAllToStorage();
-          renderAll();
-          showToast('تم استيراد النسخة بنجاح ✅');
+          const parsed = JSON.parse(String(e.target.result || ''));
+          applyImportedData(parsed);
         } catch (err) {
-          showToast('خطأ: ملف النسخة الاحتياطية تالف أو غير صالح، لم يتم تغيير بياناتك.', true);
-        } finally {
-          event.target.value = '';
+          showToast('ملف JSON تالف، لم تُمسح بياناتك', true);
         }
       };
+      reader.onerror = function() {
+        showToast('ملف JSON تالف، لم تُمسح بياناتك', true);
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
 
-      reader.onerror = function () {
-        showToast('تعذّرت قراءة الملف، يرجى المحاولة مرة أخرى.', true);
-        event.target.value = '';
+    function isGoogleReady() {
+      return typeof GOOGLE_CLIENT_ID === 'string' && GOOGLE_CLIENT_ID.trim().length > 0;
+    }
+
+    function loadGoogleIdentityScript() {
+      return new Promise((resolve, reject) => {
+        if (window.google && window.google.accounts && window.google.accounts.oauth2) {
+          resolve();
+          return;
+        }
+        const script = document.createElement('script');
+        script.src = 'https://accounts.google.com/gsi/client';
+        script.async = true;
+        script.defer = true;
+        script.onload = () => resolve();
+        script.onerror = () => reject(new Error('فشل تحميل مكتبة Google'));
+        document.head.appendChild(script);
+      });
+    }
+
+    async function gSignIn() {
+      if (!isGoogleReady()) {
+        showToast('أضف GOOGLE_CLIENT_ID في أعلى الكود أولاً', true);
+        return;
+      }
+      try {
+        await loadGoogleIdentityScript();
+        gTokenClient = window.google.accounts.oauth2.initTokenClient({
+          client_id: GOOGLE_CLIENT_ID.trim(),
+          scope: 'https://www.googleapis.com/auth/drive.file',
+          callback: (resp) => {
+            if (resp && resp.access_token) {
+              gAccessToken = resp.access_token;
+              showToast('تم تسجيل الدخول إلى Google Drive');
+              if (state.activeTab === 'data') renderDataTab();
+            } else {
+              showToast('لم يتم منح صلاحية الوصول', true);
+            }
+          }
+        });
+        gTokenClient.requestAccessToken({ prompt: 'consent' });
+      } catch (e) {
+        showToast('تعذّر الاتصال بخدمة Google', true);
+      }
+    }
+
+    async function gUploadBackup() {
+      if (!isGoogleReady()) {
+        showToast('أضف GOOGLE_CLIENT_ID في أعلى الكود أولاً', true);
+        return;
+      }
+      if (!gAccessToken) {
+        showToast('سجّل الدخول إلى Google Drive أولاً', true);
+        return;
+      }
+      try {
+        const metadata = {
+          name: 'command-center-backup-' + new Date().toISOString().slice(0, 10) + '.json',
+          mimeType: 'application/json'
+        };
+        const form = new FormData();
+        form.append('metadata', new Blob([JSON.stringify(metadata)], { type: 'application/json' }));
+        form.append('file', new Blob([buildBackupJSON()], { type: 'application/json' }));
+
+        const res = await fetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart', {
+          method: 'POST',
+          headers: { Authorization: 'Bearer ' + gAccessToken },
+          body: form
+        });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        showToast('تم رفع النسخة إلى Google Drive');
+        gListBackups();
+      } catch (e) {
+        showToast('فشل رفع النسخة إلى Google Drive', true);
+      }
+    }
+
+    async function gListBackups() {
+      const container = document.getElementById('gDriveList');
+      if (!isGoogleReady()) {
+        showToast('أضف GOOGLE_CLIENT_ID في أعلى الكود أولاً', true);
+        return;
+      }
+      if (!gAccessToken) {
+        showToast('سجّل الدخول إلى Google Drive أولاً', true);
+        return;
+      }
+      try {
+        const q = encodeURIComponent("name contains 'command-center-backup' and trashed = false");
+        const res = await fetch(
+          'https://www.googleapis.com/drive/v3/files?q=' + q + '&orderBy=modifiedTime desc&fields=files(id,name,modifiedTime)',
+          { headers: { Authorization: 'Bearer ' + gAccessToken } }
+        );
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        const files = Array.isArray(data.files) ? data.files : [];
+        if (container) {
+          container.innerHTML = files.length === 0
+            ? '<p class="muted">لا توجد نسخ احتياطية على Drive.</p>'
+            : files.map(f => `
+                <div class="check-row">
+                  <span>${esc(f.name)}</span>
+                  <button type="button" class="btn btn-warning btn-sm" onclick="gRestoreFile('${esc(f.id)}')">استعادة</button>
+                </div>
+              `).join('');
+        }
+      } catch (e) {
+        showToast('فشل جلب قائمة النسخ من Drive', true);
+      }
+    }
+
+    async function gRestoreFile(fileId) {
+      if (!gAccessToken || !fileId) return;
+      try {
+        const res = await fetch(
+          'https://www.googleapis.com/drive/v3/files/' + encodeURIComponent(fileId) + '?alt=media',
+          { headers: { Authorization: 'Bearer ' + gAccessToken } }
+        );
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const text = await res.text();
+        const parsed = JSON.parse(text);
+        applyImportedData(parsed);
+      } catch (e) {
+        showToast('ملف JSON تالف، لم تُمسح بياناتك', true);
+      }
+    }
+
+    function setupPWA() {
+      const iconSvg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="36" fill="#0f172a"/><text x="96" y="122" font-size="96" text-anchor="middle" fill="#3b82f6">⚡</text></svg>';
+      const iconUrl = 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(iconSvg)));
+
+      const manifestObj = {
+        name: 'مركز القيادة الشخصي',
+        short_name: 'مركز القيادة',
+        start_url: './',
+        display: 'standalone',
+        background_color: '#0f172a',
+        theme_color: '#0f172a',
+        lang: 'ar',
+        dir: 'rtl',
+        icons: [
+          { src: iconUrl, sizes: '192x192', type: 'image/svg+xml' },
+          { src: iconUrl, sizes: '512x512', type: 'image/svg+xml' }
+        ]
       };
 
-      reader.readAsText(file, 'utf-8');
+      const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+      const manifestUrl = URL.createObjectURL(manifestBlob);
+      const link = document.createElement('link');
+      link.rel = 'manifest';
+      link.href = manifestUrl;
+      document.head.appendChild(link);
+
+      const isSecure = location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+      if ('serviceWorker' in navigator && isSecure) {
+        const swCode = `
+          const CACHE_NAME = 'cmd-center-v1';
+          self.addEventListener('install', (e) => { self.skipWaiting(); });
+          self.addEventListener('activate', (e) => { e.waitUntil(self.clients.claim()); });
+          self.addEventListener('fetch', (e) => {
+            if (e.request.method !== 'GET') return;
+            e.respondWith(
+              fetch(e.request).catch(() => caches.match(e.request))
+            );
+          });
+        `;
+        const swBlob = new Blob([swCode], { type: 'text/javascript' });
+        const swUrl = URL.createObjectURL(swBlob);
+        navigator.serviceWorker.register(swUrl).catch(() => {});
+      }
+
+      const installBtn = document.getElementById('installBtn');
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+        if (installBtn) installBtn.style.display = 'inline-flex';
+      });
+
+      if (installBtn) {
+        installBtn.addEventListener('click', async () => {
+          if (!deferredInstallPrompt) return;
+          deferredInstallPrompt.prompt();
+          await deferredInstallPrompt.userChoice;
+          deferredInstallPrompt = null;
+          installBtn.style.display = 'none';
+        });
+      }
     }
 
-    // ==============================
-    // Render All & Init
-    // ==============================
-    function renderAll() {
-      renderProjects();
-      renderSkills();
-      renderApps();
-      renderSecurityChecklist();
-      updateHeaderStats();
+    document.addEventListener('keydown', (e) => {
+      if (!e.ctrlKey) return;
+      if (e.key === '1') { e.preventDefault(); switchTab('projects'); }
+      else if (e.key === '2') { e.preventDefault(); switchTab('skills'); }
+      else if (e.key === '3') { e.preventDefault(); switchTab('apps'); }
+      else if (e.key === '9') { e.preventDefault(); switchTab('data'); }
+    });
+
+    const headerDateEl = document.getElementById('headerDate');
+    if (headerDateEl) {
+      headerDateEl.textContent = new Date().toLocaleDateString('ar-IQ', {
+        weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
+      });
     }
 
+    setupPWA();
     loadAllData();
-    renderAll();
+    saveAllToStorage();
+    renderNav();
+    switchTab('projects');
   </script>
 </body>
 </html>
